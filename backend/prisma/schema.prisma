@@ -1,0 +1,122 @@
+datasource db {
+    provider = "postgresql"
+}
+
+generator client {
+    provider = "prisma-client-js"
+}
+
+//Tabela do admin
+model Administrador {
+    id Int @id @default(autoincrement())
+    nome String
+    email String
+    senhaHash String
+
+    produtos Produto[] //o administrador gerencia muitos produtos
+    textos InstitucionalTexto[]
+}
+
+//Tabela Produto 
+
+model Produto {
+    id Int @id @default(autoincrement())
+    nome String
+    descricao String @db.Text
+    preco Decimal
+
+    //chave estrangeira
+    adminId Int?
+    admin Administrador? @relation(fields: [adminId], references: [id], onDelete: SetNull)
+
+    //Relações de composição
+    variacao VariacaoProduto[] 
+    imagens ImagemProduto[]
+}
+
+model VariacaoProduto {
+    id Int @id @default(autoincrement())
+    tamanho String? @db.VarChar(2)
+    cor String? 
+    outros String? 
+    qtdEstoque Int 
+    
+    produtoId Int //chave estrangeira
+    //relação de composição
+    produto Produto @relation(fields: [produtoId], references: [id], onDelete: Cascade)
+    //onDelete: Cascade garante a relação de composição -> variações não existem sem o produto
+
+    itensCompra ItemCompra[]
+}
+
+model ImagemProduto {
+    id Int @id @default(autoincrement())
+    url String
+    ordem Int
+
+    produtoId Int //chave estrangeira
+    //relação de composição
+    produto Produto @relation(fields: [produtoId], references: [id], onDelete: Cascade)
+    //onDelete: Cascade garante a relação de composição -> variações não existem sem o produto
+}
+
+//Tabela Compra 
+model Compra{
+    id Int @id @default(autoincrement())
+    dataCompra DateTime
+    valorTotal Decimal
+    statusCompra StatusCompra @default(PENDENTE)
+    statusRetirada StatusRetirada @default(AGUARDANDO_DISPONIBILIDADE)
+    nomeComprador String
+    emailComprador String 
+    telefoneComprador String
+    comprovanteUrl String 
+
+    itens ItemCompra[]
+}
+
+enum StatusCompra {
+    PENDENTE 
+    CONFIRMADA
+    CANCELADA
+}
+
+enum StatusRetirada {
+    AGUARDANDO_DISPONIBILIDADE
+    DISPONIVEL
+    RETIRADO
+}
+
+model ItemCompra {
+    id Int @id @default(autoincrement())
+    quantidade Int
+    precoUnitario Decimal
+    
+    compraId Int 
+    compra Compra @relation(fields: [compraId], references: [id], onDelete: Cascade)
+
+    variacaoProdId Int 
+    variacaoProd VariacaoProduto @relation(fields: [variacaoProdId], references: [id], onDelete: Restrict)
+}
+
+//Tabela Textos Institucionais 
+model InstitucionalTexto {
+    id Int @id @default(autoincrement())
+    titulo String 
+    subtitulo String?
+    conteudo String? @db.Text
+    imagemUrl String?
+
+    adminId Int?
+    admin Administrador? @relation(fields: [adminId], references: [id], onDelete: SetNull)
+}
+
+//Tabela Item História
+model ItemHistoria {
+    id Int @id @default(autoincrement())
+    ano String @db.VarChar(5)
+    conteudo String @db.Text
+    imagemUrl String
+    ordemExibicao Int
+}
+
