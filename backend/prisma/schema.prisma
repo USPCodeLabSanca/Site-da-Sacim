@@ -120,3 +120,81 @@ model ItemHistoria {
     ordemExibicao Int
 }
 
+//Tabela Gestão
+model Gestao { 
+    id Int @id @default(autoincrement())
+    ano Int
+    descricao String? @db.Text
+    atual Boolean
+
+    membros Participacao[]
+}
+
+model Membro {
+    id Int @id @default(autoincrement())
+    nome String
+    turma String
+
+    gestoes Participacao[]
+}
+
+model Participacao {
+    gestaoId Int 
+    membroId Int
+    cargo String @default("Membro")
+
+    gestao Gestao @relation(fields: [gestaoId], references: [id])
+    membro Membro @relation(fields: [membroId], references: [id])
+
+    @@id([gestaoId, membroId])
+}
+
+//Tabela Notícias
+
+model Noticia {
+    id Int @id @default(autoincrement())
+    titulo String 
+    resumo String? @db.Text
+    dataCriacao DateTime
+    dataPublicacao DateTime
+    ultimaAtualizacao DateTime
+    status StatusNoticia @default(RASCUNHO)
+    imagemCapaUrl String?
+
+    bloco BlocoNoticia[] 
+}
+
+model BlocoNoticia {
+    id Int @id @default(autoincrement())
+    ordem Int 
+    tipoLayout TipoBloco
+    texto String? @db.Text
+
+    imagens ImagemBloco[]
+
+    noticiaId Int 
+    noticia Noticia @relation(fields: [noticiaId], references: [id], onDelete: Cascade)
+}
+
+model ImagemBloco {
+    id Int @id @default(autoincrement())
+    url String
+    legenda String? @db.VarChar(300)
+    ordem Int 
+
+    blocoId Int 
+    bloco BlocoNoticia @relation(fields: [blocoId], references: [id], onDelete: Cascade)
+}
+
+enum StatusNoticia {
+    RASCUNHO 
+    PUBLICADA
+    EXCLUÍDA
+}
+
+enum TipoBloco {
+    DUAS_IMAGENS
+    TEXTO
+    TEXTO_IMAGEM
+    IMAGEM_TEXTO
+}
