@@ -378,22 +378,6 @@
   font-size: clamp(20px, 2.6vw, 30px);
 }
 
-.page-footer {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  padding-block: 18px 26px;
-  border-top: 1px solid var(--line);
-  color: var(--muted);
-  font-size: 11px;
-}
-
-.page-footer span:first-child {
-  color: var(--ink);
-  font-family: var(--font-display);
-  letter-spacing: 0.05em;
-}
-
 @media (max-width: 900px) {
   .color-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -500,11 +484,4 @@
     font-size: 13px;
   }
 
-  .page-footer {
-    flex-wrap: wrap;
-  }
-
-  .page-footer span:last-child {
-    display: none;
-  }
 }
