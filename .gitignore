@@ -22,3 +22,8 @@ Thumbs.db
 
 # Arquivos locais
 *.local
+
+.# pastas de assistentes de IA
+.*
+!.env
+!.gitignore

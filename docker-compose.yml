@@ -38,7 +38,7 @@ services:
     environment:
       POSTGRES_DB: sacim_db
       POSTGRES_USER: sacim_user
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_PASSWORD: SaCimCodeLab
     ports:
       - "5432:5432"
     volumes:
