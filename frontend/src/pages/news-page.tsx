@@ -3,6 +3,7 @@ import NewsCard from '../components/news-card';
 import Input from '../components/ui/input';
 import Button from '../components/ui/button';
 import type { Noticia } from '../types/noticias';
+import camisaImg from '../assets/camisa-exemplo-loja.png';
 
 // Dados MOCK de exemplo
 const NOTICIAS_MOCK: Noticia[] = [
@@ -13,7 +14,7 @@ const NOTICIAS_MOCK: Noticia[] = [
     titulo: 'Vendas do Kit TUSCA da SACIM começam amanhã',
     resumo:
       'As vendas do Kit TUSCA da SACIM começam amanhã, às 12h. Garanta seus produtos dentro do prazo e fique atento, pois os itens são limitados!',
-    imagemUrl: '/assets/kit-tusca.jpeg',
+    imagemUrl: camisaImg,
   },
   {
     id: '2',
@@ -22,7 +23,7 @@ const NOTICIAS_MOCK: Noticia[] = [
     titulo: 'Game Night reúne estudantes para uma noite de diversão',
     resumo:
       'Uma noite especial para reunir os amigos, se divertir e aproveitar diferentes jogos está chegando! A Game Night promete muita interação e descontração para toda a comunidade acadêmica.',
-    imagemUrl: '/assets/game-night.jpeg',
+    imagemUrl: camisaImg,
   },
   {
     id: '3',
@@ -31,7 +32,7 @@ const NOTICIAS_MOCK: Noticia[] = [
     titulo: 'Eleições da SACIM estão chegando',
     resumo:
       'A comunidade acadêmica se prepara para escolher a nova gestão da SACIM. Confira as informações e participe!',
-    imagemUrl: '/assets/eleicoes.jpeg',
+    imagemUrl: camisaImg,
   },
 ];
 

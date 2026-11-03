@@ -6,7 +6,7 @@ interface NewsCardProps{
 
 function NewsCard({ noticia }: NewsCardProps) {
   return (
-    <article className="flex flex-col md:flex-row bg-sacim-gray border border-gray-200/80 overflow-hidden transition-all shadow-[4px_0px_12px_rgba(0,0,0,0.1)] hover:shadow-[6px_0px_16px_rgba(0,0,0,0.08)]">
+    <article className="flex flex-col md:flex-row bg-news-gray border border-gray-200/80 overflow-hidden transition-all shadow-[4px_0px_12px_rgba(0,0,0,0.05)] hover:shadow-[6px_0px_16px_rgba(0,0,0,0.08)]">
       <div className="w-full md:w-80 h-48 md:h-auto flex-shrink-0">
         <img
           src={noticia.imagemUrl}
