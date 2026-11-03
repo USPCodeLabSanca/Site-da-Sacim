@@ -1,20 +1,26 @@
-import productExampleImage from "../../assets/camisa-exemplo-loja.png";
-
 type ProductCardProps = {
   category: string;
   name: string;
   price: string;
+  image: string;
   soldOut?: boolean;
   href?: string;
 };
 
-function ProductCard({ category, name, price, soldOut = false, href = "#" }: ProductCardProps) {
+function ProductCard({
+  category,
+  name,
+  price,
+  image,
+  soldOut = false,
+  href = "#",
+}: ProductCardProps) {
   return (
     <article className="group min-w-0 overflow-hidden bg-transparent text-sacim-blue-dark transition duration-300 ease-out hover:-translate-y-1 hover:shadow-lg motion-reduce:transform-none motion-reduce:transition-none">
       <div className="relative aspect-[2/3] bg-sacim-gray/30">
         <img
           className={`size-full object-cover object-center ${soldOut ? "grayscale" : ""}`}
-          src={productExampleImage}
+          src={image}
           alt={name}
         />
         {soldOut && (

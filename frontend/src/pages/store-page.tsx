@@ -1,13 +1,6 @@
 import Input from "../components/ui/input";
 import ProductCard from "../components/ui/product-card";
-
-const products = [
-  { category: "Vestuário", name: "Camiseta SACIM", price: "R$ 59,90" },
-  { category: "Acessórios", name: "Caneca Oficial", price: "R$ 34,90" },
-  { category: "Papelaria", name: "Agenda Acadêmica", price: "R$ 42,00", soldOut: true },
-  { category: "Coleção", name: "Kit Bixo", price: "R$ 89,00" },
-  { category: "Coleção", name: "Kit Veterano", price: "R$ 89,00" },
-];
+import { products } from "../types/products";
 
 function StorePage() {
   return (
@@ -77,11 +70,13 @@ function StorePage() {
           <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-5">
             {products.map((product) => (
               <ProductCard
-                key={product.name}
+                key={product.slug}
                 category={product.category}
                 name={product.name}
                 price={product.price}
+                image={product.images[0]}
                 soldOut={product.soldOut}
+                href={`/produto/${product.slug}`}
               />
             ))}
           </div>

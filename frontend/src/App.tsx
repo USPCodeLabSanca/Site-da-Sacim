@@ -12,6 +12,7 @@ import InstitutionalPage from "./pages/institutional-page";
 import NewsPage from "./pages/news-page";
 import StorePage from "./pages/store-page";
 import StudentGuidePage from "./pages/student-guide-page";
+import ProductPage from "./pages/product-page";
 
 function App() {
   return (
@@ -23,6 +24,7 @@ function App() {
         <Route path="/" element={<HomePage />} />
         <Route path="/institutional" element={<InstitutionalPage />} />
         <Route path="/store" element={<StorePage />} />
+        <Route path="/produto/:slug" element={<ProductPage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/history" element={<HistoryPage />} />
         <Route path="/board" element={<BoardPage />} />
