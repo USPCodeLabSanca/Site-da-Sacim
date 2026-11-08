@@ -11,8 +11,8 @@ export default function ImageCarousel({ images, alt }: ImageCarouselProps) {
   const go = (next: number) => setIndex((next + images.length) % images.length);
 
   return (
-    <div>
-      <div className="relative aspect-[2/3] overflow-hidden bg-sacim-gray/30">
+    <div className="mx-auto w-full max-w-md">
+      <div className="relative aspect-[6/5] overflow-hidden bg-sacim-gray/30">
         <div
           className="flex h-full transition-transform duration-300 ease-out motion-reduce:transition-none"
           style={{ transform: `translateX(-${index * 100}%)` }}

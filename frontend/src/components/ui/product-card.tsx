@@ -2,7 +2,7 @@ type ProductCardProps = {
   category: string;
   name: string;
   price: string;
-  image: string;
+  image: string;  
   soldOut?: boolean;
   href?: string;
 };
