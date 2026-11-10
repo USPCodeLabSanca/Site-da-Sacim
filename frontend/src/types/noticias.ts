@@ -1,8 +1,10 @@
-export interface NewsItem {
+//estrutura do molde de noticias
+export interface Noticia {
   id: string;
-  category: string;
-  date: string;
-  title: string;
-  summary: string;
-  imageUrl?: string;
+  titulo: string;
+  resumo: string;
+  categoria: string;
+  data: string;
+  imagemUrl: string;
+  slug?: string;//texto amigável para a URL --> não obrigatorio
 }
