@@ -2,36 +2,29 @@ import { useState } from "react";
 import Input from "../components/ui/input";
 import Pagination from "../components/ui/pagination";
 import ProductCard from "../components/ui/product-card";
+import { products } from "../types/products";
+import carrinho from "../assets/carrinho.svg";
 
-const products = [
-  { category: "Vestuário", name: "Camiseta SACIM", price: "R$ 59,90" },
-  { category: "Acessórios", name: "Caneca Oficial", price: "R$ 34,90" },
-  { category: "Papelaria", name: "Agenda Acadêmica", price: "R$ 42,00", soldOut: true },
-  { category: "Coleção", name: "Kit Bixo", price: "R$ 89,00" },
-  { category: "Coleção", name: "Kit Veterano", price: "R$ 89,00" },
-  { category: "Vestuário", name: "Camiseta SACIM Azul", price: "R$ 59,90" },
-  { category: "Vestuário", name: "Camiseta SACIM Preta", price: "R$ 59,90" },
-  { category: "Vestuário", name: "Moletom SACIM", price: "R$ 119,90" },
-  { category: "Acessórios", name: "Ecobag SACIM", price: "R$ 24,90" },
-  { category: "Acessórios", name: "Garrafa Oficial", price: "R$ 39,90" },
-  { category: "Acessórios", name: "Chaveiro SACIM", price: "R$ 12,00" },
-  { category: "Acessórios", name: "Boné SACIM", price: "R$ 45,00" },
-  { category: "Papelaria", name: "Caderno SACIM", price: "R$ 22,00" },
-  { category: "Papelaria", name: "Adesivos SACIM", price: "R$ 8,00" },
-  { category: "Papelaria", name: "Marca-página SACIM", price: "R$ 5,00" },
-  { category: "Coleção", name: "Kit Calouro", price: "R$ 75,00" },
-  { category: "Coleção", name: "Kit Camiseta e Caneca", price: "R$ 84,90" },
-  { category: "Acessórios", name: "Caneca Acrílica", price: "R$ 29,90" },
-  { category: "Papelaria", name: "Agenda SACIM 2026", price: "R$ 42,00" },
-  { category: "Coleção", name: "Kit Adesivos e Chaveiro", price: "R$ 18,00" },
-];
 
 const productsPerPage = 16;
 
 function StorePage() {
+
+  const [search, setSearch] = useState(""); 
+  const [filterCategory, setFilterCategory] = useState("");
+
+  const filteredProducts = products.filter((product) => {
+
+    const matchesSearch = product.name.toLowerCase().includes(search.toLowerCase());
+
+    const matchesCategory = filterCategory === "" || product.category.toLowerCase() === filterCategory.toLowerCase();
+
+    return matchesSearch && matchesCategory;
+  });
+
   const [currentPage, setCurrentPage] = useState(1);
-  const totalPages = Math.ceil(products.length / productsPerPage);
-  const visibleProducts = products.slice(
+  const totalPages = Math.ceil(filteredProducts.length / productsPerPage);
+  const visibleProducts = filteredProducts.slice(
     (currentPage - 1) * productsPerPage,
     currentPage * productsPerPage,
   );
@@ -71,6 +64,10 @@ function StorePage() {
                 name="produto"
                 placeholder="Ex.: camiseta, caneca..."
                 aria-label="Buscar produto"
+                onChange={(e) => {
+                  setSearch(e.target.value);
+                  setCurrentPage(1);
+                }}
               />
             </span>
           </label>
@@ -81,10 +78,14 @@ function StorePage() {
               className="min-h-11 w-full appearance-none border border-transparent bg-white px-3 py-2 font-sans text-sm font-normal normal-case tracking-normal text-sacim-blue-dark outline-none focus:border-sacim-blue focus-visible:ring-2 focus-visible:ring-sacim-blue/30"
               name="categoria"
               defaultValue="todas"
+              onChange={(e) => {
+                setFilterCategory(e.target.value === "todas" ? "" : e.target.value);
+                setCurrentPage(1);
+              }}
             >
               <option value="todas">Todos</option>
-              <option value="vestuario">Vestuário</option>
-              <option value="acessorios">Acessórios</option>
+              <option value="vestuário">Vestuário</option>
+              <option value="acessórios">Acessórios</option>
               <option value="papelaria">Papelaria</option>
             </select>
           </label>

@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import NewsCard from '../components/news-card';
 import Input from '../components/ui/input';
-import Button from '../components/ui/button';
 import type { Noticia } from '../types/noticias';
 import camisaImg from '../assets/camisa-exemplo-loja.png';
+import Pagination from '../components/ui/pagination';
 
 // Dados MOCK de exemplo
 const NOTICIAS_MOCK: Noticia[] = [
@@ -38,12 +38,21 @@ const NOTICIAS_MOCK: Noticia[] = [
 
 function NewsPage() {
   const [busca, setBusca] = useState('');
+  const [currentPage, setCurrentPage] = useState(1);
 
+  const newsPerPage = 10;
 
   const noticiasFiltradas = NOTICIAS_MOCK.filter(
     (noticia) =>
       noticia.titulo.toLowerCase().includes(busca.toLowerCase()) ||
       noticia.resumo.toLowerCase().includes(busca.toLowerCase())
+  );
+
+  const totalPages = Math.ceil(noticiasFiltradas.length / newsPerPage);
+
+  const visibleNews = noticiasFiltradas.slice(
+    (currentPage - 1) * newsPerPage,
+    currentPage * newsPerPage
   );
 
   return (
@@ -85,8 +94,8 @@ function NewsPage() {
         </div>
 
         <div className="mt-8 flex flex-col gap-6">
-          {noticiasFiltradas.length > 0 ? (
-            noticiasFiltradas.map((noticia) => (
+          {visibleNews.length > 0 ? (
+            visibleNews.map((noticia) => (
               <NewsCard key={noticia.id} noticia={noticia} />
             ))
           ) : (
@@ -97,32 +106,8 @@ function NewsPage() {
         </div>
 
         {/* Paginação */}
-        <div className="mt-12 flex items-center justify-center gap-2">
-          <Button
-            variant="primary"
-            className="!rounded-md !bg-[#e5e5e0] !px-3.5 !py-1.5 !text-sm !text-sacim-gray-dark hover:!bg-[#d8d8d3]"
-          >
-            «
-          </Button>
-          <Button
-            variant="primary"
-            className="!rounded-md !bg-sacim-yellow !px-3.5 !py-1.5 !text-sm !text-sacim-blue-dark"
-          >
-            1
-          </Button>
-          <Button
-            variant="primary"
-            className="!rounded-md !bg-[#e5e5e0] !px-3.5 !py-1.5 !text-sm !text-sacim-gray-dark hover:!bg-[#d8d8d3]"
-          >
-            2
-          </Button>
-          <Button
-            variant="primary"
-            className="!rounded-md !bg-[#e5e5e0] !px-3.5 !py-1.5 !text-sm !text-sacim-gray-dark hover:!bg-[#d8d8d3]"
-          >
-            »
-          </Button>
-        </div>
+        <Pagination currentPage={currentPage} totalPages={totalPages} onPageChange={setCurrentPage} />
+
       </div>
     </main>
   );
