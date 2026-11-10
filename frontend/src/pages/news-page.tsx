@@ -23,7 +23,7 @@ const NOTICIAS_MOCK: Noticia[] = [
     titulo: 'Game Night reúne estudantes para uma noite de diversão',
     resumo:
       'Uma noite especial para reunir os amigos, se divertir e aproveitar diferentes jogos está chegando! A Game Night promete muita interação e descontração para toda a comunidade acadêmica.',
-    imagemUrl: camisaImg,
+    imagemUrl: '', // Imagem não existente para testar fallback
   },
   {
     id: '3',

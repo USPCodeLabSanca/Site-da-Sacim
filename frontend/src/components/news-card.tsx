@@ -1,13 +1,18 @@
 import type { Noticia } from '../types/noticias';
 
-interface NewsCardProps{
+interface NewsCardProps {
   noticia: Noticia;
 }
 
 function NewsCard({ noticia }: NewsCardProps) {
   return (
-    <article className="flex flex-col md:flex-row bg-news-gray border border-gray-200/80 overflow-hidden transition-all shadow-[4px_0px_12px_rgba(0,0,0,0.05)] hover:shadow-[6px_0px_16px_rgba(0,0,0,0.08)]">
-      <div className="w-full md:w-80 h-48 md:h-auto flex-shrink-0">
+    <article className="flex flex-col md:flex-row bg-news-gray border border-gray-200/80 overflow-hidden transition-all shadow-[4px_0px_12px_rgba(0,0,0,0.05)] hover:shadow-[6px_0px_16px_rgba(0,0,0,0.08)] rounded-md">
+      {/* 
+        Imagem super compacta:
+        - w-32 (128px) no mobile / md:w-28 (112px) no desktop.
+        - Mantém proporção 3:4 (altura = ~149px no desktop).
+      */}
+      <div className="w-32 md:w-28 aspect-[3/4] flex-shrink-0 mx-auto md:mx-0">
         <img
           src={noticia.imagemUrl}
           alt={noticia.titulo}
@@ -15,9 +20,9 @@ function NewsCard({ noticia }: NewsCardProps) {
         />
       </div>
 
-      <div className="p-6 flex flex-col justify-between flex-1">
+      <div className="p-3 flex flex-col justify-between flex-1">
         <div>
-          <div className="flex items-center gap-2 text-xs mb-2">
+          <div className="flex items-center gap-2 text-xs mb-1">
             <span className="text-sacim-blue-dark font-extrabold uppercase tracking-wide">
               {noticia.categoria}
             </span>
@@ -27,11 +32,11 @@ function NewsCard({ noticia }: NewsCardProps) {
             </time>
           </div>
 
-          <h2 className="font-display text-2xl font-normal text-sacim-blue-dark mb-2 leading-snug line-clamp-2">
+          <h2 className="font-display text-base font-normal text-sacim-blue-dark mb-1 leading-snug line-clamp-2">
             {noticia.titulo}
           </h2>
 
-          <p className="text-sacim-gray-dark/80 text-sm leading-relaxed line-clamp-3">
+          <p className="text-sacim-gray-dark/80 text-xs leading-relaxed line-clamp-2">
             {noticia.resumo}
           </p>
         </div>
@@ -39,11 +44,11 @@ function NewsCard({ noticia }: NewsCardProps) {
         <div>
           <a
             href={`/noticias/${noticia.slug || noticia.id}`}
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-sacim-blue-dark hover:underline mt-4 group"
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-sacim-blue-dark hover:underline mt-1.5 group"
           >
             Leia mais
             <svg
-              className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5"
+              className="w-3 h-3 transition-transform group-hover:translate-x-0.5"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
