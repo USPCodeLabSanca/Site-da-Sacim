@@ -2,6 +2,9 @@ import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import sacimLogo from "../assets/sacim-logo1.png";
 
+const navigationLinkClass =
+  "inline-flex min-h-11 w-full items-center whitespace-nowrap border-b-4 border-transparent px-3 font-display text-sm text-sacim-yellow no-underline transition-colors duration-200 hover:bg-sacim-yellow hover:text-sacim-blue-dark aria-[current=page]:border-sacim-yellow aria-[current=page]:hover:border-sacim-blue-dark focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-sacim-orange motion-reduce:transition-none md:min-h-14 md:w-auto md:text-sm";
+
 const institutionalLinks = [
   { label: "Sobre a SACIM", href: "/about" },
   { label: "História", href: "/history" },
@@ -37,20 +40,20 @@ function Menu() {
   return (
     <header className="relative z-10 w-full bg-sacim-blue-dark">
       <nav
-        className="mx-auto flex w-[calc(100%_-_2rem)] max-w-[1240px] flex-wrap items-center justify-between gap-x-6 md:min-h-16 md:w-[calc(100%_-_4rem)] md:flex-nowrap"
+        className="mx-auto flex w-[calc(100%_-_1rem)] max-w-[1240px] flex-wrap items-center justify-between gap-x-6 md:min-h-14 md:w-[calc(100%_-_2rem)] md:flex-nowrap"
         aria-label="Navegação principal"
         onKeyDown={(event) => {
           if (event.key === "Escape") closeMenus();
         }}
       >
         <Link
-          className="shrink-0 py-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sacim-orange"
+          className="shrink-0 py-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sacim-orange"
           to="/"
           aria-label="SACIM — início"
           onClick={closeMenus}
         >
           <img
-            className="h-8 w-auto object-contain md:h-9"
+            className="h-9 w-auto object-contain md:h-10"
             src={sacimLogo}
             alt="SACIM"
           />
@@ -87,12 +90,12 @@ function Menu() {
         </button>
 
         <ul
-          className={`${isMobileMenuOpen ? "flex" : "hidden"} order-3 m-0 w-full list-none flex-col gap-1 border-t border-white/15 py-2 pl-0 md:order-none md:flex md:w-auto md:flex-row md:items-center md:gap-[26px] md:border-0 md:py-0`}
+          className={`${isMobileMenuOpen ? "flex" : "hidden"} order-3 m-0 w-full list-none flex-col gap-1 border-t border-white/15 py-2 pl-0 md:order-none md:flex md:w-auto md:flex-row md:items-center md:gap-8 md:border-0 md:py-0`}
           id="primary-navigation"
         >
           <li className="w-full md:w-auto">
             <NavLink
-              className="inline-flex min-h-11 w-full items-center whitespace-nowrap px-3 font-sans text-sm font-bold text-white no-underline transition-colors duration-[160ms] hover:text-sacim-yellow aria-[current=page]:underline aria-[current=page]:decoration-1 aria-[current=page]:underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sacim-orange motion-reduce:transition-none md:min-h-16 md:w-auto md:px-0 md:text-[13px]"
+              className={navigationLinkClass}
               to="/"
               onClick={closeMenus}
             >
@@ -104,16 +107,16 @@ function Menu() {
             onMouseEnter={openInstitutionalMenuOnHover}
             onMouseLeave={closeInstitutionalMenuOnLeave}
           >
-            <div className="flex min-h-11 items-center md:min-h-16">
+            <div className="flex min-h-11 items-center md:min-h-14">
               <NavLink
-                className="inline-flex min-h-11 flex-1 items-center whitespace-nowrap px-3 font-sans text-sm font-bold text-white no-underline transition-colors duration-[160ms] hover:text-sacim-yellow aria-[current=page]:underline aria-[current=page]:decoration-1 aria-[current=page]:underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sacim-orange motion-reduce:transition-none md:min-h-16 md:flex-none md:px-0 md:text-[13px]"
+                className={`${navigationLinkClass} flex-1 md:flex-none`}
                 to="/institutional"
                 onClick={closeMenus}
               >
                 Institucional
               </NavLink>
               <button
-                className="inline-flex size-11 shrink-0 cursor-pointer items-center justify-center border-0 bg-transparent text-white transition-colors duration-[160ms] hover:text-sacim-yellow focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-sacim-orange motion-reduce:transition-none md:size-6"
+                className="inline-flex size-11 shrink-0 cursor-pointer items-center justify-center border-0 bg-transparent text-sacim-yellow transition-colors duration-[160ms] hover:bg-sacim-yellow hover:text-sacim-blue-dark focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-sacim-orange motion-reduce:transition-none md:size-6"
                 type="button"
                 aria-label={isInstitutionalOpen ? "Fechar submenu institucional" : "Abrir submenu institucional"}
                 aria-expanded={isInstitutionalOpen}
@@ -136,13 +139,13 @@ function Menu() {
               >
                 {institutionalLinks.map((link) => (
                   <li key={link.href}>
-                    <Link
-                      className="block px-3 py-2 font-sans text-sm font-bold text-white no-underline transition-colors duration-[160ms] hover:text-sacim-yellow focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-sacim-orange motion-reduce:transition-none md:px-4 md:py-[9px] md:text-[13px]"
+                    <NavLink
+                      className="block border-b-2 border-transparent px-3 py-2 font-display text-sm text-sacim-yellow no-underline transition-colors duration-200 hover:border-sacim-yellow hover:bg-sacim-yellow hover:text-sacim-blue-dark aria-[current=page]:border-sacim-yellow focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-sacim-orange motion-reduce:transition-none md:px-4 md:py-[9px]"
                       to={link.href}
                       onClick={closeMenus}
                     >
                       {link.label}
-                    </Link>
+                    </NavLink>
                   </li>
                 ))}
               </ul>
@@ -150,7 +153,7 @@ function Menu() {
           </li>
           <li className="w-full md:w-auto">
             <NavLink
-              className="inline-flex min-h-11 w-full items-center whitespace-nowrap px-3 font-sans text-sm font-bold text-white no-underline transition-colors duration-[160ms] hover:text-sacim-yellow focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sacim-orange motion-reduce:transition-none md:min-h-16 md:w-auto md:px-0 md:text-[13px]"
+              className={navigationLinkClass}
               to="/student-guide"
               onClick={closeMenus}
             >
@@ -159,7 +162,7 @@ function Menu() {
           </li>
           <li className="w-full md:w-auto">
             <NavLink
-              className="inline-flex min-h-11 w-full items-center whitespace-nowrap px-3 font-sans text-sm font-bold text-white no-underline transition-colors duration-[160ms] hover:text-sacim-yellow focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sacim-orange motion-reduce:transition-none md:min-h-16 md:w-auto md:px-0 md:text-[13px]"
+              className={navigationLinkClass}
               to="/news"
               onClick={closeMenus}
             >
@@ -167,13 +170,13 @@ function Menu() {
             </NavLink>
           </li>
           <li className="w-full md:w-auto">
-            <Link
-              className="inline-flex min-h-11 w-full items-center whitespace-nowrap px-3 font-sans text-sm font-bold text-white no-underline transition-colors duration-[160ms] hover:text-sacim-yellow focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sacim-orange motion-reduce:transition-none md:min-h-16 md:w-auto md:px-0 md:text-[13px]"
+            <NavLink
+              className={navigationLinkClass}
               to="/store"
               onClick={closeMenus}
             >
               Loja
-            </Link>
+            </NavLink>
           </li>
         </ul>
       </nav>

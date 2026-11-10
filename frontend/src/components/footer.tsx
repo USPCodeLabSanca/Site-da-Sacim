@@ -2,10 +2,10 @@ import sacimLogo from "../assets/sacim-logo2.png";
 
 function Footer() {
   return (
-    <footer className="bg-sacim-blue-dark px-6 py-10 text-white sm:px-8 sm:py-12">
-      <div className="mx-auto grid max-w-[1240px] grid-cols-1 items-center gap-y-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)_minmax(140px,0.7fr)] md:items-start md:gap-x-10 lg:gap-x-16">
+    <footer className="bg-sacim-blue-dark px-6 py-6 text-white sm:px-8 sm:py-8">
+      <div className="mx-auto grid max-w-[1240px] grid-cols-1 items-center gap-y-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)_minmax(140px,0.7fr)] md:items-start md:gap-x-8 lg:gap-x-12">
         <a
-          className="mx-auto block w-full max-w-[280px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sacim-orange md:mx-0 md:mt-1"
+          className="mx-auto block w-full max-w-[280px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sacim-orange md:mx-0 md:mt-1 md:ml-4"
           href="#inicio"
           aria-label="SACIM — início"
         >
@@ -13,7 +13,7 @@ function Footer() {
         </a>
 
         <address className="mx-auto w-full max-w-sm not-italic md:mx-0 md:max-w-none">
-          <ul className="m-0 grid list-none gap-4 p-0 text-sm sm:text-base">
+          <ul className="m-0 grid list-none gap-3 p-0 text-sm sm:text-base">
             <li className="flex items-start gap-3 sm:items-center">
               <svg
                 className="mt-0.5 size-5 shrink-0 text-sacim-yellow sm:mt-0"
@@ -27,7 +27,7 @@ function Footer() {
                 <circle cx="12" cy="10" r="2.5" />
               </svg>
               <span>
-                <strong className="text-sacim-yellow">Sala da SACIM:</strong>{" "}
+                <strong className="font-display text-sacim-yellow">Sala da SACIM:</strong>{" "}
                 Sala 6-301, ICMC
               </span>
             </li>
@@ -45,7 +45,7 @@ function Footer() {
                 <circle cx="17.5" cy="6.5" r=".75" fill="currentColor" />
               </svg>
               <span>
-                <strong className="text-sacim-yellow">Instagram:</strong>{" "}
+                <strong className="font-display text-sacim-yellow">Instagram:</strong>{" "}
                 <a
                   className="underline-offset-4 hover:text-sacim-yellow hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sacim-orange"
                   href="https://www.instagram.com/sacim.caaso/"
@@ -69,7 +69,7 @@ function Footer() {
                 <path d="m3 7 9 6 9-6" />
               </svg>
               <span>
-                <strong className="text-sacim-yellow">Email:</strong>{" "}
+                <strong className="font-display text-sacim-yellow">Email:</strong>{" "}
                 <a
                   className="underline-offset-4 hover:text-sacim-yellow hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sacim-orange"
                   href="mailto:sacim.caaso@gmail.com"
@@ -110,7 +110,7 @@ function Footer() {
         </div>
       </div>
 
-      <div className="mx-auto mt-9 grid max-w-[1240px] gap-2 border-t border-white/15 pt-5 text-center text-sm md:grid-cols-2 md:items-center md:text-left">
+      <div className="mx-auto mt-6 grid max-w-[1240px] gap-2 border-t border-white/15 pt-4 text-center text-sm md:grid-cols-2 md:items-center md:text-left">
         <p className="m-0">© {new Date().getFullYear()} SACIM — ICMC USP</p>
         <p className="m-0 md:text-right">
           Produzido por <span className="italic">USPCodelab Sanca</span>

@@ -17,7 +17,7 @@ function ProductCard({
 }: ProductCardProps) {
   return (
     <article className="group min-w-0 overflow-hidden bg-transparent text-sacim-blue-dark transition duration-300 ease-out hover:-translate-y-1 hover:shadow-lg motion-reduce:transform-none motion-reduce:transition-none">
-      <div className="relative aspect-[2/3] bg-sacim-gray/30">
+      <div className="relative aspect-[4/5] bg-sacim-gray/30">
         <img
           className={`size-full object-cover object-center ${soldOut ? "grayscale" : ""}`}
           src={image}
@@ -33,7 +33,7 @@ function ProductCard({
 
         <a
           href={href}
-          className="absolute bottom-0 right-0 bg-sacim-yellow px-4 py-2 text-xs font-bold text-sacim-blue-dark transition-colors group-hover:bg-sacim-blue-dark group-hover:text-sacim-yellow group-focus-within:bg-sacim-blue-dark group-focus-within:text-sacim-yellow focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sacim-blue-dark"
+          className="absolute bottom-0 right-0 bg-sacim-yellow px-4 py-2 text-xs font-extrabold text-sacim-blue-dark transition-colors group-hover:bg-sacim-blue-dark group-hover:text-sacim-yellow group-focus-within:bg-sacim-blue-dark group-focus-within:text-sacim-yellow focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sacim-blue-dark"
         >
           Ver produto
         </a>
