@@ -42,8 +42,10 @@ function StorePage() {
         <p className="mb-2 text-xs font-bold uppercase tracking-[0.14em] text-sacim-blue">
           SACIM
         </p>
-        <h1 className="mb-8 text-4xl text-sacim-blue-dark sm:text-5xl">Loja</h1>
-
+        <div className="mb-8 flex w-full items-center justify-between gap-3">
+          <h1 className="text-4xl text-sacim-blue-dark sm:text-5xl">Loja</h1>
+          <a href="#" className="flex items-center"><img src={carrinho} alt="Carrinho" className="w-full max-w-[302px] object-contain" /></a>
+        </div>
         <form
           className="grid gap-5 bg-[#f1f1f4] p-4 sm:p-5 md:grid-cols-[minmax(0,3fr)_minmax(180px,1fr)] md:gap-3"
           role="search"
@@ -103,11 +105,13 @@ function StorePage() {
           <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
             {visibleProducts.map((product) => (
               <ProductCard
-                key={product.name}
+                key={product.slug}
                 category={product.category}
                 name={product.name}
                 price={product.price}
+                image={product.images[0]}
                 soldOut={product.soldOut}
+                href={`/produto/${product.slug}`}
               />
             ))}
           </div>
