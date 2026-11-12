@@ -13,6 +13,9 @@ import NewsPage from "./pages/news-page";
 import StorePage from "./pages/store-page";
 import StudentGuidePage from "./pages/student-guide-page";
 import ProductPage from "./pages/product-page";
+import CartPage from "./pages/cart-page";
+import CheckoutPage from "./pages/checkout-page";
+import InterestPage from "./pages/interest-page";
 
 function App() {
   return (
@@ -25,6 +28,9 @@ function App() {
         <Route path="/institutional" element={<InstitutionalPage />} />
         <Route path="/store" element={<StorePage />} />
         <Route path="/produto/:slug" element={<ProductPage />} />
+        <Route path="/interesse/:slug" element={<InterestPage />} />
+        <Route path="/checkout" element={<CheckoutPage />} />
+        <Route path="/cart" element={<CartPage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/history" element={<HistoryPage />} />
         <Route path="/board" element={<BoardPage />} />
