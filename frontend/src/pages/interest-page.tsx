@@ -2,6 +2,7 @@ import { useState, type FormEvent } from "react";
 import { Link, useParams } from "react-router-dom";
 import Input from "../components/ui/input";
 import { products } from "../types/products";
+import { EMAIL_ERROR, isValidEmail } from "../utils/validators";
 
 export default function InterestPage() {
   const { slug } = useParams();
@@ -9,6 +10,7 @@ export default function InterestPage() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [sent, setSent] = useState(false);
+  const [emailError, setEmailError] = useState<string>();
 
   if (!product) {
     return (
@@ -23,6 +25,10 @@ export default function InterestPage() {
 
   function handleSubmit(event: FormEvent) {
     event.preventDefault();
+    if (!isValidEmail(email)) {
+      setEmailError(EMAIL_ERROR);
+      return;
+    }
     // TODO: enviar { name, product: product.name, email } para o backend
     setSent(true);
   }
@@ -50,7 +56,7 @@ export default function InterestPage() {
           <div className="bg-[#E5E5E8] rounded-md p-5 text-sacim-blue-dark" role="status">
             <p className="font-bold">Interesse registrado!</p>
             <p className="mt-1 text-sm">
-              Entraremos em contato pelo e-mail informado.
+              Se tivemos atualizações sobre o produto, entraremos em contato pelo e-mail informado.
             </p>
             <Link to="/store" className="mt-4 inline-block text-sm text-sacim-blue underline">
               Voltar para a loja
@@ -78,8 +84,17 @@ export default function InterestPage() {
                 name="email"
                 required
                 value={email}
-                onChange={(e) => setEmail(e.target.value)}
+                aria-invalid={!!emailError}
+                onChange={(e) => {
+                  setEmail(e.target.value);
+                  setEmailError(undefined);
+                }}
               />
+              {emailError && (
+                <span className="text-xs font-normal normal-case tracking-normal text-red-600" role="alert">
+                  {emailError}
+                </span>
+              )}
             </label>
             <button
               type="submit"

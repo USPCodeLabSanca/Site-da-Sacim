@@ -76,7 +76,7 @@ export default function CartPage() {
               className="rounded-lg border border-sacim-gray p-5 text-sacim-blue-dark"
               aria-label="Resumo do pedido"
             >
-              <h2 className="mb-4 text-xl">Resumo</h2>
+              <h2 className="mb-4 text-xl">Resumo da compra</h2>
               <ul className="grid gap-2 text-sm">
                 {lines.map(({ item, product }) => (
                   <li
@@ -97,12 +97,16 @@ export default function CartPage() {
                 <span>Total</span>
                 <span>{formatPrice(totalPrice)}</span>
               </div>
+              
               <Link
                 to="/checkout"
                 className="mt-6 block w-full bg-sacim-yellow px-6 py-3 text-center text-xs font-bold uppercase tracking-wide text-sacim-blue-dark transition-colors hover:bg-sacim-blue-dark hover:text-sacim-yellow focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sacim-blue-dark"
               >
                 Finalizar compra
-              </Link>
+              </Link><br></br>
+              <p className="mt-2 text-sm text-sacim-blue-dark/80">
+                OBS: a forma de pagamento é via PIX e a retirada do produto é feita na sala da SACIM (ou será informada posteriormente).
+              </p>
             </aside>
           </div>
         )}

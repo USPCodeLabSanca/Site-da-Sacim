@@ -2,28 +2,43 @@ import { useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import Input from "../components/ui/input";
 import { useCart } from "../context/cart-context";
+import {
+  EMAIL_ERROR,
+  PHONE_ERROR,
+  isValidEmail,
+  isValidPhone,
+} from "../utils/validators";
 import { formatPrice } from "../types/products";
 import qrPix from "../assets/qr-pix-placeholder.svg";
 
-// Valores placeholder: substituir pelos dados reais da conta da SACIM
+// Valores placeholder: substituir pelos dados reais da conta
 const pixAccount = {
   holder: "Nome do Titular da Conta",
   bank: "Nome do Banco",
+  qrcode: qrPix,
 };
 
 const labelClass =
   "grid gap-1.5 text-[10px] font-bold uppercase tracking-wide text-sacim-blue-dark";
 
 export default function CheckoutPage() {
-  const { items, totalPrice } = useCart();
+  const { items, totalPrice, clearCart } = useCart();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [sent, setSent] = useState(false);
+  const [errors, setErrors] = useState<{ email?: string; phone?: string }>({});
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    const nextErrors = {
+      email: isValidEmail(email) ? undefined : EMAIL_ERROR,
+      phone: isValidPhone(phone) ? undefined : PHONE_ERROR,
+    };
+    setErrors(nextErrors);
+    if (nextErrors.email || nextErrors.phone) return;
     // TODO: enviar { name, email, phone, items, totalPrice } + arquivo "comprovante" (new FormData(event.currentTarget)) para o backend
+    clearCart();
     setSent(true);
   }
 
@@ -31,10 +46,10 @@ export default function CheckoutPage() {
     <main className="px-4 py-10 sm:px-8 sm:py-14">
       <div className="mx-auto max-w-xl">
         <Link
-          to="/cart"
+          to={sent ? "/store" : "/cart"}
           className="mb-6 inline-block text-xs font-bold uppercase tracking-[0.14em] text-sacim-blue hover:underline"
         >
-          ← Voltar ao carrinho
+          {sent ? "← Voltar para a loja" : "← Voltar ao carrinho"}
         </Link>
 
         <div className="rounded-lg border-2 border-sacim-yellow bg-sacim-white p-4 shadow-[-6px_6px_12px_rgba(0,0,0,0.15)] p-5 pt-10">
@@ -51,9 +66,9 @@ export default function CheckoutPage() {
             </p>
           ) : sent ? (
             <div className="text-sacim-blue-dark" role="status">
-              <p className="font-bold">Dados enviados!</p>
+              <p className="font-bold">Compra enviada!</p>
               <p className="mt-1 text-sm">
-                Após a confirmação do pagamento, entraremos em contato.
+                Acompanhe o site e as redes sociais da SACIM para acompanhar a entrega do produto.
               </p>
               <Link to="/store" className="mt-4 inline-block text-sm text-sacim-blue underline">
                 Voltar para a loja
@@ -67,7 +82,7 @@ export default function CheckoutPage() {
               >
                 <h2 className="text-xl">Pague com Pix</h2>
                 <img
-                  src={qrPix}
+                  src={pixAccount.qrcode}
                   alt="QR Code Pix (placeholder)"
                   className="h-48 w-48"
                 />
@@ -100,8 +115,17 @@ export default function CheckoutPage() {
                     required
                     autoComplete="email"
                     value={email}
-                    onChange={(e) => setEmail(e.target.value)}
+                    aria-invalid={!!errors.email}
+                    onChange={(e) => {
+                      setEmail(e.target.value);
+                      setErrors((prev) => ({ ...prev, email: undefined }));
+                    }}
                   />
+                  {errors.email && (
+                    <span className="text-xs font-normal normal-case tracking-normal text-red-600" role="alert">
+                      {errors.email}
+                    </span>
+                  )}
                 </label>
                 <label className={labelClass}>
                   Telefone de contato
@@ -113,8 +137,17 @@ export default function CheckoutPage() {
                     autoComplete="tel"
                     placeholder="(00) 00000-0000"
                     value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
+                    aria-invalid={!!errors.phone}
+                    onChange={(e) => {
+                      setPhone(e.target.value);
+                      setErrors((prev) => ({ ...prev, phone: undefined }));
+                    }}
                   />
+                  {errors.phone && (
+                    <span className="text-xs font-normal normal-case tracking-normal text-red-600" role="alert">
+                      {errors.phone}
+                    </span>
+                  )}
                 </label>
                 <label className={labelClass}>
                   Valor total

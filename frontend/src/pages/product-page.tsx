@@ -106,9 +106,10 @@ export default function ProductPage() {
               </div>
             </div>
             )}
-            <p className="mt-4 text-2xl font-extrabold text-sacim-blue-dark">
+            {product.soldOut ?(<p></p>): (<p className="mt-4 text-2xl font-extrabold text-sacim-blue-dark">
               {formatPrice(product.price)}
-            </p>
+            </p> )}
+            
 
             {product.soldOut ? (
               <Link
