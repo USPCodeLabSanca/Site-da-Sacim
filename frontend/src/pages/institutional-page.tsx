@@ -1,15 +1,21 @@
 import Button from "../components/ui/button";
+import sacimIcon from "../assets/vite.svg"; 
 
 const links = ["Quem somos", "História", "Diretoria e gestão"];
+
+
+const institutionalImage: string | null = null;
 
 function InstitutionalPage() {
   return (
     <main className="identity-page pb-12">
       <div className="intro">
         <div>
-          <h1>SACIM: Secretaria Acadêmica do ICMC</h1>
-          <p className="intro-copy max-w-none text-sacim-blue-dark">
-            A maior secretaria acadêmica da USP São Carlos desde de 2002!!
+          <h1 className="!text-[36px] !leading-tight !tracking-normal">
+            SACIM: Secretaria Acadêmica do ICMC
+          </h1>
+          <p className="mt-4 w-full text-base leading-relaxed text-black">
+            A maior secretaria acadêmica da USP São Carlos desde 2002!!
             <br />
             Representamos e apoiamos os estudantes do ICMC garantindo a
             permanência dos alunos com qualidade e dignidade.
@@ -17,42 +23,55 @@ function InstitutionalPage() {
         </div>
       </div>
 
-      <div className="mx-auto my-8 h-36 w-full max-w-[280px] bg-neutral-300" />
+      <div className="mx-auto my-12 h-56 w-full max-w-md overflow-hidden bg-neutral-300">
+        {institutionalImage && ( //se não tiver imagem renderiza o quadradão cinza
+          <img
+            src={institutionalImage}
+            alt="SACIM"
+            className="h-full w-full object-cover"
+          />
+        )}
+      </div>
 
-      <p className="section-description max-w-none text-justify text-[11px] leading-relaxed">
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi placerat
-        dictum eros, nec fringilla tellus faucibus at. Proin dapibus lacus sed
-        elit aliquet tristique. Integer vulputate, urna quis eleifend lacinia,
-        lacus mi laoreet justo, in malesuada est nunc eu nibh. Donec blandit
-        enim, a iaculis tellus ultricies eget.
+      <p className="w-full text-justify text-[11px] leading-relaxed text-black">
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi placerat dictum eros,
+        nec fringilla tellus faucibus at. Proin dapibus lacus sed elit aliquet tristique. 
+        Integer vulputate, urna quis eleifend lacinia, lacus mi laoreet justo, in malesuada
+        est nunc eu nibh. Donec sagittis blandit enim, a iaculis tellus ultricies eget. 
+        Quisque pulvinar feugiat augue eu sagittis. Aenean vitae nisi vel dui venenatis 
+        ultrices. Aenean venenatis elit sed sem ultrices, in eleifend eros egestas. 
+        Aenean pharetra urna et augue ullamcorper, at aliquet turpis elementum.
+        Mauris sed suscipit mi. Pellentesque dapibus id ex ut iaculis. Nam vel
+        arcu consequat, sollicitudin quam luctus, egestas odio. Praesent eu odio
+        egestas, tempus ex eget, convallis ante. <br /><br />Integer ultricies sagittis malesuada.
+         Donec ornare turpis eu quam pellentesque pellentesque. Praesent urna lectus, 
+         interdum vitae nibh a, accumsan sagittis dolor. Fusce volutpat lacus urna, in molestie 
+         tortor cursus commodo. Donec molestie cursus tincidunt. Nunc risus ex, auctor finibus 
+         lectus id, mattis vestibulum est. Mauris ut iaculis sem. Mauris quam purus, mollis non 
+        sapien ac, placerat semper tellus. Pellentesque ac hendrerit neque, quis sollicitudin
+        est. Sed laoreet feugiat est, sed egestas nisi. Donec suscipit egestas ipsum. Nulla 
+        suscipit eget nisi ac tincidunt. Suspendisse id quam ut tellus consectetur fringilla
+         ac vel nisi. Duis nec pulvinar mi, vel elementum nibh.
       </p>
 
-      <p className="section-description mt-6 max-w-none text-justify text-[11px] leading-relaxed">
-        Integer ultricies sagittis malesuada. Donec ornare turpis eu quam
-        pellentesque pellentesque. Praesent urna lectus, interdum vitae nibh a,
-        accumsan sagittis dolor. Fusce volutpat lacus urna, in molestie tortor
-        cursus commodo. Donec molestie cursus tincidunt.
-      </p>
+      <section className="mt-10">
+        <h2 className="mb-6 font-display text-[28px] leading-tight text-sacim-blue-dark">
+          Conheça mais sobre a SACIM
+        </h2>
 
-      <section className="identity-section mt-10">
-        <div className="section-heading">
-          <div>
-            <h2>Conheça mais sobre a SACIM</h2>
-          </div>
-        </div>
-
-        <div className="flex max-w-sm flex-col gap-4">
+        <div className="flex flex-col gap-5 pl-4">
           {links.map((label) => (
             <Button
               key={label}
               variant="primary"
-              className="w-full justify-start gap-3 uppercase"
+              className="w-72 !justify-start gap-3 uppercase !text-white"
             >
-              <span className="brand-mark brand-mark-sm -rotate-[14deg]">
-                <span className="bg-sacim-yellow" />
-                <span className="bg-sacim-yellow" />
-                <span className="bg-sacim-yellow" />
-              </span>
+              <img
+                src={sacimIcon}
+                alt=""
+                aria-hidden="true"
+                className="h-6 w-6 shrink-0 object-contain"
+              />
               {label}
             </Button>
           ))}
