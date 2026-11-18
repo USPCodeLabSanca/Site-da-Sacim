@@ -1,11 +1,27 @@
-//estrutura do molde de noticias
+export type TipoBloco = | 'DUAS_IMAGENS' | 'TEXTO' | 'TEXTO_IMAGEM' | 'IMAGEM_TEXTO';
+
+export interface ImagemBloco {
+  id: number | string;
+  url: string;
+  legenda?: string | null;
+  ordem: number;
+}
+
+export interface BlocoNoticia {
+  id: number | string;
+  ordem: number;
+  tipoLayout: TipoBloco;
+  texto?: string | null;
+  imagens: ImagemBloco[];
+}
+
 export interface Noticia {
   id: string;
   titulo: string;
   resumo: string;
   categoria: string;
   data: string;
-  conteudo?: string; 
   imagemUrl: string;
-  slug?: string;//texto amigável para a URL --> não obrigatorio
+  slug?: string;
+  bloco?: BlocoNoticia[]; // Mesmo nome da relação no seu model Noticia do Prisma
 }
