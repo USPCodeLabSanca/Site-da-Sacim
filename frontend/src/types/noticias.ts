@@ -5,6 +5,7 @@ export interface Noticia {
   resumo: string;
   categoria: string;
   data: string;
+  conteudo?: string; 
   imagemUrl: string;
   slug?: string;//texto amigável para a URL --> não obrigatorio
 }
