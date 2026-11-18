@@ -11,7 +11,7 @@ function InstitutionalPage() {
     <main className="identity-page pb-12">
       <div className="intro">
         <div>
-          <h1 className="!text-[36px] !leading-tight !tracking-normal">
+          <h1 className="!leading-tight !tracking-normal">
             SACIM: Secretaria Acadêmica do ICMC
           </h1>
           <p className="mt-4 w-full text-base leading-relaxed text-black">
@@ -33,7 +33,7 @@ function InstitutionalPage() {
         )}
       </div>
 
-      <p className="w-full text-justify text-[11px] leading-relaxed text-black">
+      <p className="w-full text-justify leading-relaxed text-black">
         Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi placerat dictum eros,
         nec fringilla tellus faucibus at. Proin dapibus lacus sed elit aliquet tristique. 
         Integer vulputate, urna quis eleifend lacinia, lacus mi laoreet justo, in malesuada
