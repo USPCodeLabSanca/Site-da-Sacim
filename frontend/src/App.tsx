@@ -10,6 +10,7 @@ import HistoryPage from "./pages/history-page";
 import HomePage from "./pages/home-page";
 import InstitutionalPage from "./pages/institutional-page";
 import NewsPage from "./pages/news-page";
+import NewsDetailPage from "./pages/individual-news-page";
 import StorePage from "./pages/store-page";
 import StudentGuidePage from "./pages/student-guide-page";
 import ProductPage from "./pages/product-page";
@@ -30,6 +31,7 @@ function App() {
         <Route path="/board" element={<BoardPage />} />
         <Route path="/student-guide" element={<StudentGuidePage />} />
         <Route path="/news" element={<NewsPage />} />
+        <Route path="/noticias/:slugOrId" element={<NewsDetailPage />} />
       </Routes>
       <Footer />
     </>
