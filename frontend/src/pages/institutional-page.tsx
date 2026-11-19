@@ -1,5 +1,5 @@
 import Button from "../components/ui/button";
-import sacimIcon from "../assets/vite.svg"; 
+import sacimIcon from "/favicon.png"; 
 
 const links = ["Quem somos", "História", "Diretoria e gestão"];
 
