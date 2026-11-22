@@ -1,21 +1,16 @@
-import express, { Request, Response } from 'express';
-import { PrismaClient } from '@prisma/client';
+import { app } from './app.js';
+import { env } from './config/env.js';
+import { prisma } from './database/prisma.js';
 
-const app = express();
-const prisma = new PrismaClient();
-
-app.use(express.json());
-
-// Rota para testar se a API consegue buscar dados do banco
-app.get('/administradores', async (req: Request, res: Response) => {
-  try {
-    const admins = await prisma.administrador.findMany();
-    return res.json(admins);
-  } catch (error) {
-    return res.status(500).json({ error: 'Erro ao conectar com o banco' });
-  }
+const server = app.listen(env.PORT, () => {
+  console.log(`SACIM API listening on port ${env.PORT}`);
 });
 
-app.listen(3000, () => {
-  console.log('Servidor rodando na porta 3000');
-});
+const shutdown = () => {
+  server.close(() => {
+    void prisma.$disconnect().then(() => process.exit(0));
+  });
+};
+
+process.on('SIGINT', shutdown);
+process.on('SIGTERM', shutdown);
