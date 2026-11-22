@@ -35,7 +35,7 @@ const isSame = (a: CartItem, slug: string, size: string | null) =>
 
 function loadCart(): CartItem[] {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = sessionStorage.getItem(STORAGE_KEY);
     if (!raw) return [];
     const parsed: CartItem[] = JSON.parse(raw);
     // descarta itens inválidos ou de produtos que não existem mais
@@ -55,7 +55,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      sessionStorage.setItem(STORAGE_KEY, JSON.stringify(items));
     } catch {
       // armazenamento indisponível: carrinho fica só em memória
     }
