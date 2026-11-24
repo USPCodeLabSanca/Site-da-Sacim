@@ -17,6 +17,7 @@ export interface BlocoNoticia {
   tipoLayout: TipoBloco;
   texto?: string | null;
   imagens: ImagemBloco[];
+  subTitle?: string | null;
 }
 
 export interface Noticia {

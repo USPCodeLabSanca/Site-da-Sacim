@@ -18,14 +18,16 @@ const NOTICIAS_MOCK: Noticia[] = [
         id: 1,
         ordem: 1,
         tipoLayout: 'TEXTO',
+        subTitle: 'Para quem já demonstrou interesse',
         texto:
-          'A espera acabou! A partir de amanhã, meio-dia, abriremos oficialmente o primeiro lote de vendas do Kit TUSCA da SACIM. Os pedidos poderão ser realizados diretamente pelo site ou presencialmente na nossa sala (6-301).',
+          'Os estudantes que preencheram anteriormente o formulário de interesse não precisam realizar um novo cadastro de interesse. Basta acessar o formulário de compra durante o período de vendas e selecionar os produtos nos tamanhos informados anteriormente.',
         imagens: [],
       },
       {
         id: 2,
         ordem: 2,
         tipoLayout: 'IMAGEM_TEXTO',
+        subTitle: 'O que vem no kit',
         texto:
           'O kit deste ano foi pensado para representar o ICMC com muito estilo e conforto durante todos os dias de jogos e festas. Ele acompanha camiseta exclusiva em algodão, caneca personalizada e tirante.',
         imagens: [
@@ -41,8 +43,9 @@ const NOTICIAS_MOCK: Noticia[] = [
         id: 3,
         ordem: 3,
         tipoLayout: 'TEXTO_IMAGEM',
+        subTitle: 'E quem não preencheu o formulário de interesse?',
         texto:
-          'Fique atento aos prazos de retirada e à disponibilidade de tamanhos, pois as unidades do primeiro lote são limitadas. Em caso de dúvidas, entre em contato pelas nossas redes sociais.',
+          'Quem não participou da etapa anterior também poderá realizar a compra. Nesse caso, os pedidos serão atendidos por ordem de chegada, conforme a disponibilidade dos produtos.',
         imagens: [
           {
             id: 11,
@@ -56,6 +59,7 @@ const NOTICIAS_MOCK: Noticia[] = [
         id: 4,
         ordem: 4,
         tipoLayout: 'DUAS_IMAGENS',
+        subTitle: 'Anote na agenda',
         texto: null,
         imagens: [
           { id: 12, url: camisaImg, legenda: 'Visão frontal', ordem: 1 },
@@ -78,6 +82,7 @@ const NOTICIAS_MOCK: Noticia[] = [
         id: 5,
         ordem: 1,
         tipoLayout: 'TEXTO',
+        subTitle: 'Como vai funcionar',
         texto:
           'Prepare seu grupo de amigos! A Game Night da SACIM contará com jogos de tabuleiro, card games e campeonatos amistosos abertos para todos os alunos do instituto.',
         imagens: [],
@@ -86,6 +91,7 @@ const NOTICIAS_MOCK: Noticia[] = [
         id: 6,
         ordem: 2,
         tipoLayout: 'TEXTO_IMAGEM',
+        subTitle: null,
         texto:
           'Teremos mesas dedicadas para partidas rápidas e torneios casuais. Não precisa levar equipamento: os jogos serão disponibilizados no local.',
         imagens: [
@@ -113,6 +119,7 @@ const NOTICIAS_MOCK: Noticia[] = [
         id: 7,
         ordem: 1,
         tipoLayout: 'TEXTO',
+        subTitle: 'Cronograma e participação',
         texto:
           'O processo eleitoral para a próxima gestão da Secretaria Acadêmica já tem data marcada. Confira o edital completo e as propostas das chapas inscritas.',
         imagens: [],
@@ -121,6 +128,7 @@ const NOTICIAS_MOCK: Noticia[] = [
         id: 8,
         ordem: 2,
         tipoLayout: 'IMAGEM_TEXTO',
+        subTitle: null,
         texto:
           'Participar das eleições é fundamental para fortalecer a representação discente e os projetos acadêmicos, culturais e sociais do nosso curso.',
         imagens: [
@@ -166,7 +174,6 @@ function NewsDetailPage() {
     (a, b) => a.ordem - b.ordem
   );
 
-  // Outras notícias (excluindo a notícia atual), pegando até 2 para o "Continue lendo"
   const outrasNoticias = NOTICIAS_MOCK.filter(
     (item) => item.id !== noticia.id
   ).slice(0, 2);
@@ -210,69 +217,69 @@ function NewsDetailPage() {
             const imagensOrdenadas = [...(bloco.imagens || [])].sort(
               (a, b) => a.ordem - b.ordem
             );
-
-            if (bloco.tipoLayout === 'TEXTO') {
-              return (
-                <p
-                  key={bloco.id}
-                  className="whitespace-pre-line text-justify leading-relaxed text-black"
-                >
-                  {bloco.texto}
-                </p>
-              );
-            }
-
-            if (bloco.tipoLayout === 'DUAS_IMAGENS') {
-              return (
-                <div
-                  key={bloco.id}
-                  className="grid grid-cols-1 gap-6 sm:grid-cols-2"
-                >
-                  {imagensOrdenadas.slice(0, 2).map((img) => (
-                    <figure key={img.id} className="overflow-hidden">
-                      <img
-                        src={img.url}
-                        alt={img.legenda || 'Imagem da notícia'}
-                        className="h-64 w-full rounded-md object-cover"
-                      />
-                      {img.legenda && (
-                        <figcaption className="mt-2 text-center text-xs text-sacim-gray-dark/70">
-                          {img.legenda}
-                        </figcaption>
-                      )}
-                    </figure>
-                  ))}
-                </div>
-              );
-            }
-
             const primeiraImagem = imagensOrdenadas[0];
             const imagemNaEsquerda = bloco.tipoLayout === 'IMAGEM_TEXTO';
 
             return (
-              <div
-                key={bloco.id}
-                className={`flex flex-col gap-8 md:items-start ${
-                  imagemNaEsquerda ? 'md:flex-row-reverse' : 'md:flex-row'
-                }`}
-              >
-                <p className="flex-1 whitespace-pre-line text-justify leading-relaxed text-black">
-                  {bloco.texto}
-                </p>
+              <div key={bloco.id}>
+                {/* Subtítulo do bloco com barra lateral amarela */}
+                {bloco.subTitle && (
+                  <h2 className="mb-3 border-l-4 border-sacim-yellow pl-3 text-xl font-extrabold text-sacim-blue-dark sm:text-2xl">
+                    {bloco.subTitle}
+                  </h2>
+                )}
 
-                {primeiraImagem && (
-                  <figure className="w-full shrink-0 md:w-[45%]">
-                    <img
-                      src={primeiraImagem.url}
-                      alt={primeiraImagem.legenda || 'Imagem da notícia'}
-                      className="h-64 w-full rounded-md object-cover"
-                    />
-                    {primeiraImagem.legenda && (
-                      <figcaption className="mt-2 text-center text-xs text-sacim-gray-dark/70">
-                        {primeiraImagem.legenda}
-                      </figcaption>
+                {bloco.tipoLayout === 'TEXTO' && (
+                  <p className="whitespace-pre-line text-justify leading-relaxed text-black">
+                    {bloco.texto}
+                  </p>
+                )}
+
+                {bloco.tipoLayout === 'DUAS_IMAGENS' && (
+                  <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                    {imagensOrdenadas.slice(0, 2).map((img) => (
+                      <figure key={img.id} className="overflow-hidden">
+                        <img
+                          src={img.url}
+                          alt={img.legenda || 'Imagem da notícia'}
+                          className="h-64 w-full rounded-md object-cover"
+                        />
+                        {img.legenda && (
+                          <figcaption className="mt-2 text-center text-xs text-sacim-gray-dark/70">
+                            {img.legenda}
+                          </figcaption>
+                        )}
+                      </figure>
+                    ))}
+                  </div>
+                )}
+
+                {(bloco.tipoLayout === 'TEXTO_IMAGEM' ||
+                  bloco.tipoLayout === 'IMAGEM_TEXTO') && (
+                  <div
+                    className={`flex flex-col gap-8 md:items-center ${
+                      imagemNaEsquerda ? 'md:flex-row-reverse' : 'md:flex-row'
+                    }`}
+                  >
+                    <p className="flex-1 whitespace-pre-line text-justify leading-relaxed text-black">
+                      {bloco.texto}
+                    </p>
+
+                    {primeiraImagem && (
+                      <figure className="w-full shrink-0 md:w-[45%]">
+                        <img
+                          src={primeiraImagem.url}
+                          alt={primeiraImagem.legenda || 'Imagem da notícia'}
+                          className="h-64 w-full rounded-md object-cover"
+                        />
+                        {primeiraImagem.legenda && (
+                          <figcaption className="mt-2 text-center text-xs text-sacim-gray-dark/70">
+                            {primeiraImagem.legenda}
+                          </figcaption>
+                        )}
+                      </figure>
                     )}
-                  </figure>
+                  </div>
                 )}
               </div>
             );
