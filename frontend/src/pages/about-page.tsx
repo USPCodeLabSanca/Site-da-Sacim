@@ -6,13 +6,13 @@ function AboutPage() {
 
   return(
     <main className="identity-page pb-12">
-      <div className="intro">
-        <h1 className="!text-[36px] !leading-tight !tracking-normal">
+      <div className="intro -mt-6">
+        <h1 className="!text-[36px] !leading-tight !tracking-normal ">
             SOBRE A SACIM
           </h1>
       </div>
 
-      <p className="w-full text-justify leading-relaxed text-black">
+      <p className="-mt-12 mb-4 w-full text-justify leading-relaxed text-black">
         Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi placerat dictum eros,
         nec fringilla tellus faucibus at. Proin dapibus lacus sed elit aliquet tristique. 
         Integer vulputate, urna quis eleifend lacinia, lacus mi laoreet justo, in malesuada est nunc eu nibh.
@@ -24,7 +24,7 @@ function AboutPage() {
         Praesent eu odio egestas, tempus ex eget, convallis ante.
       </p>
 
-      <section className="mt-12 flex flex-col gap-8 md:flex-row md:items-start">
+      <section className="mt-12 flex flex-col gap-8 md:flex-row md:items-center">
         <p className="text-justify leading-relaxed text-black">
           Integer ultricies sagittis malesuada. Donec ornare turpis eu quam pellentesque pellentesque.
           Praesent urna lectus, interdum vitae nibh a, accumsan sagittis dolor. Fusce volutpat lacus urna,
@@ -46,7 +46,7 @@ function AboutPage() {
         </div>
       </section>
 
-        <section className="mt-12 flex flex-col gap-8 md:flex-row-reverse md:items-start">
+        <section className="mt-12 flex flex-col gap-8 md:flex-row-reverse md:items-center">
         <p className="text-justify leading-relaxed text-black">
           Integer ultricies sagittis malesuada. Donec ornare turpis eu quam pellentesque pellentesque.
           Praesent urna lectus, interdum vitae nibh a, accumsan sagittis dolor. Fusce volutpat lacus urna,

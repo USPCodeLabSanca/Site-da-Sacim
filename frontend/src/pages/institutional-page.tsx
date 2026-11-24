@@ -1,8 +1,12 @@
+import { Link } from "react-router-dom";
 import Button from "../components/ui/button";
-import sacimIcon from "/favicon.png"; 
+import sacimIcon from "/favicon.png";
 
-const links = ["Quem somos", "História", "Diretoria e gestão"];
-
+const links = [
+  { label: "Quem somos", to: "/about" },
+  { label: "História", to: "/history" },
+  { label: "Diretoria e gestão", to: "/board" },
+];
 
 const institutionalImage: string | null = null;
 
@@ -14,7 +18,7 @@ function InstitutionalPage() {
           <h1 className="!leading-tight !tracking-normal">
             SACIM: Secretaria Acadêmica do ICMC
           </h1>
-          <p className="mt-4 w-full text-base leading-relaxed text-black">
+          <p className="w-full text-base leading-relaxed text-black">
             A maior secretaria acadêmica da USP São Carlos desde 2002!!
             <br />
             Representamos e apoiamos os estudantes do ICMC garantindo a
@@ -23,8 +27,8 @@ function InstitutionalPage() {
         </div>
       </div>
 
-      <div className="mx-auto my-12 h-56 w-full max-w-md overflow-hidden bg-neutral-300">
-        {institutionalImage && ( //se não tiver imagem renderiza o quadradão cinza
+      <div className="mx-auto -mt-6 mb-6 h-56 w-full max-w-md overflow-hidden bg-neutral-300">
+        {institutionalImage && ( // se não tiver imagem renderiza o quadradão cinza
           <img
             src={institutionalImage}
             alt="SACIM"
@@ -59,21 +63,22 @@ function InstitutionalPage() {
           Conheça mais sobre a SACIM
         </h2>
 
-        <div className="flex flex-col gap-5 pl-4">
-          {links.map((label) => (
-            <Button
-              key={label}
-              variant="primary"
-              className="w-72 !justify-start gap-3 uppercase !text-white"
-            >
-              <img
-                src={sacimIcon}
-                alt=""
-                aria-hidden="true"
-                className="h-6 w-6 shrink-0 object-contain"
-              />
-              {label}
-            </Button>
+        <div className="flex flex-wrap gap-5 pl-4">
+          {links.map(({ label, to }) => (
+            <Link key={label} to={to} className="inline-block">
+              <Button
+                variant="primary"
+                className="w-72 !justify-start gap-3 uppercase !text-white"
+              >
+                <img
+                  src={sacimIcon}
+                  alt=""
+                  aria-hidden="true"
+                  className="h-6 w-6 shrink-0 object-contain"
+                />
+                {label}
+              </Button>
+            </Link>
           ))}
         </div>
       </section>
