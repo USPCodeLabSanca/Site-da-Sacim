@@ -207,7 +207,7 @@ function NewsDetailPage() {
           <img
             src={noticia.imagemUrl}
             alt={noticia.titulo}
-            className="my-8 max-h-[420px] w-full rounded-md object-cover"
+            className="my-8 max-h-[520px] w-full rounded-md object-cover"
           />
         )}
 
@@ -242,7 +242,7 @@ function NewsDetailPage() {
                         <img
                           src={img.url}
                           alt={img.legenda || 'Imagem da notícia'}
-                          className="h-64 w-full rounded-md object-cover"
+                          className="h-72 w-full rounded-md object-cover sm:h-80"
                         />
                         {img.legenda && (
                           <figcaption className="mt-2 text-center text-xs text-sacim-gray-dark/70">
@@ -266,11 +266,11 @@ function NewsDetailPage() {
                     </p>
 
                     {primeiraImagem && (
-                      <figure className="w-full shrink-0 md:w-[45%]">
+                      <figure className="w-full shrink-0 md:w-[50%]">
                         <img
                           src={primeiraImagem.url}
                           alt={primeiraImagem.legenda || 'Imagem da notícia'}
-                          className="h-64 w-full rounded-md object-cover"
+                          className="h-72 w-full rounded-md object-cover sm:h-80"
                         />
                         {primeiraImagem.legenda && (
                           <figcaption className="mt-2 text-center text-xs text-sacim-gray-dark/70">
@@ -286,7 +286,6 @@ function NewsDetailPage() {
           })}
         </div>
 
-        {/* Seção "Continue lendo" */}
         {outrasNoticias.length > 0 && (
           <section className="mt-14 border-t border-gray-200 pt-10">
             <h2 className="mb-6 text-2xl font-extrabold text-sacim-blue-dark sm:text-3xl">
@@ -324,7 +323,6 @@ function NewsDetailPage() {
           </section>
         )}
 
-        {/* Voltar para notícias */}
         <div className="mt-12 text-center">
           <Link
             to="/news"
