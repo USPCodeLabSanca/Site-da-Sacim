@@ -1,134 +1,310 @@
+import TitleCard from "../components/title-card";
 import Button from "../components/ui/button";
+import logo from "../../public/favicon.png"
 
-const colors = [
-  { name: "Navy", role: "Primária", value: "#191464", colorClass: "bg-sacim-blue-dark text-white" },
-  { name: "Slate", role: "Secundária", value: "#323C41", colorClass: "bg-sacim-gray-dark text-white" },
-  { name: "Yellow", role: "Destaque", value: "#FFDB00", colorClass: "bg-sacim-yellow text-sacim-blue-dark" },
-  { name: "Blue", role: "Azul claro", value: "#1E95C7", colorClass: "bg-sacim-blue text-white" },
-  { name: "Orange", role: "Complementar", value: "#FF9500", colorClass: "bg-sacim-orange text-sacim-blue-dark" },
-  { name: "Sage", role: "Neutro", value: "#A4A48C", colorClass: "bg-sacim-gray text-sacim-blue-dark" },
+type News = {
+  id: number;
+  date: string;
+  title: string;
+  summary: string;
+};
+
+type Product = {
+  id: number;
+  category: string;
+  name: string;
+  price: string;
+  image: string;
+  slug: string;
+};
+
+const news: News[] = [
+  {
+    id: 1,
+    date: "15 nov. 2026",
+    title: "Game Night reúne estudantes para uma noite de diversão",
+    summary: "Confira como foi o evento organizado pela SACIM.",
+  },
+  {
+    id: 2,
+    date: "10 nov. 2026",
+    title: "Eleições da SACIM estão chegando",
+    summary: "Fique por dentro das próximas eleições.",
+  },
+  {
+    id: 3,
+    date: "02 nov. 2026",
+    title: "Recepção dos Bixos 2026: feira de sobrevivência e encerramento divulgado",
+    summary: "Confira as novidades sobre a recepção.",
+  },
 ];
 
-const fontWeights = [
-  { name: "ExtraLight", weight: 200, className: "font-extralight", sample: "O design começa com a escolha das palavras." },
-  { name: "Light", weight: 300, className: "font-light", sample: "Tipografia é a arte de compor tipos com elegância." },
-  { name: "Regular", weight: 400, className: "font-normal", sample: "A boa leitura depende de ritmo, espaço e hierarquia." },
-  { name: "Medium", weight: 500, className: "font-medium", sample: "Cada peso comunica uma intenção diferente ao leitor." },
-  { name: "SemiBold", weight: 600, className: "font-semibold", sample: "Hierarquia visual orienta o olhar pelo conteúdo." },
-  { name: "Bold", weight: 700, className: "font-bold", sample: "Destaque os pontos mais importantes da mensagem." },
-  { name: "ExtraBold", weight: 800, className: "font-extrabold", sample: "Força e presença para títulos de alto impacto." },
-  { name: "Black", weight: 900, className: "font-black", sample: "Máximo peso. Máxima atenção." },
+const products: Product[] = [
+  {
+    id: 1,
+    category: "Vestuário",
+    name: "Camiseta SACIM Preta",
+    price: "R$ 59,90",
+    image: "/images/camiseta-sacim.jpg",
+    slug: "camiseta-sacim-preta",
+  },
+  {
+    id: 2,
+    category: "Vestuário",
+    name: "Camiseta SACIM Branca",
+    price: "R$ 59,90",
+    image: "/images/camiseta-sacim-branca.jpg",
+    slug: "camiseta-sacim-branca",
+  },
+  {
+    id: 3,
+    category: "Vestuário",
+    name: "Camiseta SACIM Azul",
+    price: "R$ 59,90",
+    image: "/images/camiseta-sacim-azul.jpg",
+    slug: "camiseta-sacim-azul",
+  },
+  {
+    id: 4,
+    category: "Vestuário",
+    name: "Moletom SACIM",
+    price: "R$ 119,90",
+    image: "/images/moletom-sacim.jpg",
+    slug: "moletom-sacim",
+  },
 ];
+
+function HistorySection() {
+  return (
+    <section className="border-b-2 border-l-2 border-sacim-blue-dark/20 p-5 shadow-md flex flex-col items-center justif-start gap-10">
+
+      <div className="w-full">
+        <TitleCard>Nossa história</TitleCard>
+      </div>
+
+      <div className="grid items-center gap-8 md:grid-cols-[1.6fr_1fr]">
+        <div>
+          <div className="space-y-4 text-justify text-sm leading-relaxed text-sacim-gray-dark">
+            <p>
+              A Secretaria Acadêmica do Instituto de Ciências Matemáticas e de
+              Computação tem como objetivo representar os estudantes, promover
+              a integração acadêmica e contribuir para a construção de um
+              ambiente universitário mais participativo.
+            </p>
+
+            <p>
+              Ao longo de sua trajetória, a SACIM organiza atividades, eventos
+              e iniciativas que aproximam os estudantes e fortalecem a
+              comunidade acadêmica. Nosso compromisso é representar, acolher e
+              construir experiências dentro da universidade.
+            </p>
+          </div>
+
+          <div className="mt-5 flex justify-center">
+            <a href="/institucional">
+              <Button className="!px-10 !py-2.5 text-sm">
+                Veja mais
+              </Button>
+            </a>
+          </div>
+        </div>
+
+        <div className="flex items-center justify-center">
+          <img
+            src=""
+            alt="Imagem da SACIM"
+            className="w-full object-contain"
+          />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function NewsSection() {
+  const featuredNews = {
+    image: "/images/noticia-destaque.jpg",
+    title: "Vendas do Kit TUSCA da SACIM começam amanhã!",
+    summary:
+      "As vendas do Kit TUSCA começam amanhã. Às 12h, através da nossa loja. Garanta seu produto dentro do prazo e fique atento, pois os produtos são limitados!",
+    link: "/noticias/kit-tusca",
+  };
+
+  return (
+    <section className="mt-14 flex flex-col items-center justify-start gap-6 px-2">
+
+      <div className="w-full">
+        <TitleCard>
+          Últimas notícias
+        </TitleCard>
+      </div>
+
+      <div className="grid gap-7 lg:grid-cols-[1.3fr_0.9fr]">
+        {/* Notícia em destaque */}
+        <article className="overflow-hidden rounded-lg border border-gray-200 shadow-md">
+          <a href={featuredNews.link}>
+            <img
+              src={featuredNews.image}
+              alt="Produtos da coleção TUSCA da SACIM"
+              className="h-52 w-full object-cover"
+            />
+          </a>
+
+          <div className="p-4">
+            <h3 className="text-lg font-bold text-sacim-blue-dark">
+              {featuredNews.title}
+            </h3>
+
+            <p className="mt-2 text-sm leading-relaxed text-gray-700">
+              {featuredNews.summary}
+            </p>
+
+            <a href={featuredNews.link} className="mt-5 inline-block">
+              <Button
+                variant="secondary"
+                className="!px-5 !py-2 text-xs"
+              >
+                Acesse a notícia completa
+              </Button>
+            </a>
+          </div>
+        </article>
+
+        {/* Outras notícias */}
+        <aside className="rounded-lg border border-sacim-orange/30 p-5">
+          <div className="mb-4 flex items-center gap-3 border-b border-sacim-yellow pb-3">
+            <img
+              src={logo}
+              alt=""
+              className="h-6 w-6 object-contain"
+            />
+            <h3 className="text-sm font-bold uppercase text-sacim-blue-dark">
+              Outras notícias
+            </h3>
+          </div>
+
+          <div>
+            {news.map((item) => (
+              <article
+                key={item.id}
+                className="border-b border-blue-100 py-4 last:border-0"
+              >
+                <p className="text-[10px] text-gray-500">{item.date}</p>
+
+                <h4 className="mt-1 text-sm font-bold text-sacim-blue-dark">
+                  {item.title}
+                </h4>
+
+                <a
+                  href={`/noticias/${item.id}`}
+                  className="mt-2 inline-block text-xs font-semibold text-sacim-blue hover:underline"
+                >
+                  Ler mais +
+                </a>
+              </article>
+            ))}
+          </div>
+
+          <div className="mt-3 text-right">
+            <a
+              href="/noticias"
+              className="text-[10px] font-bold uppercase text-sacim-blue-dark hover:underline"
+            >
+              Mais notícias
+            </a>
+          </div>
+        </aside>
+      </div>
+
+      {/* Botão amarelo, como na imagem */}
+      <div className="mt-2 flex justify-center">
+        <a href="/noticias">
+          <Button className="!bg-sacim-yellow !px-10 text-sm !text-sacim-blue-dark hover:!bg-yellow-400">
+            Acesse todas as notícias
+          </Button>
+        </a>
+      </div>
+    </section>
+  );
+}
+
+function StoreSection() {
+  return (
+    <section className="mt-12 flex flex-col gap-8 justify-start">
+
+      <div className="w-full">
+        <TitleCard>Loja</TitleCard>
+      </div>
+     
+      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        {products.map((product) => (
+          <article
+            key={product.id}
+            className="min-w-0 overflow-hidden rounded-lg border border-gray-200 bg-white p-2 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
+          >
+            <a href={`/produto/${product.slug}`}>
+              <img
+                src={product.image}
+                alt={product.name}
+                className="aspect-square w-full rounded-md object-cover"
+              />
+            </a>
+
+            <div className="px-1 pb-1 pt-3">
+              <p className="text-[9px] font-bold uppercase tracking-wide text-gray-400">
+                {product.category}
+              </p>
+
+              <h3 className="mt-1 truncate text-sm font-bold text-sacim-blue-dark">
+                {product.name}
+              </h3>
+
+              <p className="mt-2 text-xs font-bold text-sacim-blue-dark">
+                {product.price}
+              </p>
+
+              <a href={`/produto/${product.slug}`} className="mt-3 block">
+                <Button
+                  variant="secondary"
+                  className="w-full !px-2 !py-2 text-xs"
+                >
+                  Ver produto
+                </Button>
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div className="mt-2 flex justify-center">
+        <a href="/loja">
+          <Button className="!px-10 text-sm">
+            Conheça a loja da SACIM
+          </Button>
+        </a>
+      </div>
+    </section>
+  );
+}
 
 function HomePage() {
   return (
-    <main className="identity-page">
-      <section className="intro" id="inicio" aria-labelledby="page-title">
-        <div>
-          <p className="eyebrow">Secretaria Acadêmica da Computação, Informática, Matemática e Estatística</p>
-          <h1 id="page-title">Identidade visual</h1>
-          <p className="intro-copy">
-            Uma linguagem visual feita para comunicar com clareza, personalidade e acolhimento.
-          </p>
-          <div className="mt-6 flex flex-wrap gap-4">
-            <Button className="text-lg">Conheça mais sobre a SACIM</Button>
-            <Button className="text-lg" variant="secondary">
-              Entre em contato
-            </Button>
-          </div>
-        </div>
-      </section>
+    <main className="min-h-screen bg-white px-4 py-8 sm:px-8">
+      <div className="mx-auto max-w-6xl">
+        {/* Cabeçalho */}
+        <header className="mb-12 text-center">
+          <h1 className="font-display text-2xl font-bold leading-tight text-sacim-blue-dark sm:text-3xl">
+            Secretaria Acadêmica do Instituto de Ciências
+            <br className="hidden sm:block" /> Matemáticas e de Computação
+          </h1>
 
-      <section className="identity-section color-section" aria-labelledby="colors-title">
-        <div className="section-heading">
-          <div>
-            <p className="eyebrow">01 / Paleta</p>
-            <h2 id="colors-title">Cores</h2>
-          </div>
-          <p className="section-description">
-            Tons principais e complementares para uma identidade viva e consistente.
-          </p>
-        </div>
-        <div className="color-grid">
-          {colors.map((color) => (
-            <article className={`color-card ${color.colorClass}`} key={color.name}>
-              <div className="color-card-top">
-                <span className="color-name">{color.name}</span>
-                <span className="color-swatch" aria-hidden="true" />
-              </div>
-              <div className="color-card-bottom">
-                <span>{color.role}</span>
-                <span className="color-value">{color.value}</span>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
+          <div className="mx-auto mt-4 h-1 w-48 bg-sacim-yellow" />
+        </header>
 
-      <section className="identity-section typography-section" aria-labelledby="type-title">
-        <div className="section-heading">
-          <div>
-            <p className="eyebrow">02 / Tipografia</p>
-            <h2 id="type-title">Uma voz para cada mensagem</h2>
-          </div>
-          <p className="section-description">
-            Duas famílias tipográficas que equilibram expressão e legibilidade.
-          </p>
-        </div>
-
-        <div className="font-feature">
-          <div className="font-feature-heading">
-            <div>
-              <span className="font-category">Primária</span>
-              <span className="font-family-name">Francois One · Regular 400</span>
-            </div>
-            <span className="font-use">Para títulos e chamadas</span>
-          </div>
-          <div className="display-samples">
-            <div className="display-label">
-              <span>Display — 48px</span>
-              <span>H1 — 36px</span>
-              <span>H2 — 28px</span>
-              <span>H3 — 22px</span>
-              <span>H4 — 18px</span>
-            </div>
-            <div className="display-type">
-              <p className="display-size">Tipografia</p>
-              <p className="heading-size heading-one">Título principal</p>
-              <p className="heading-size heading-two">Subtítulo de seção</p>
-              <p className="heading-size heading-three">Cabeçalho terciário</p>
-              <p className="heading-size heading-four">Chamada de destaque</p>
-            </div>
-          </div>
-        </div>
-
-        <div className="font-feature secondary-font">
-          <div className="font-feature-heading">
-            <div>
-              <span className="font-category">Secundária</span>
-              <span className="font-family-name">Nunito · 8 pesos</span>
-            </div>
-            <span className="font-use">Para textos e informações</span>
-          </div>
-          <div className="weight-list">
-            {fontWeights.map((font) => (
-              <div className="weight-row" key={font.name}>
-                <span className="weight-label">
-                  {font.name} · {font.weight}
-                </span>
-                <span className={`weight-sample ${font.className}`}>{font.sample}</span>
-              </div>
-            ))}
-          </div>
-          <div className="nunito-specimen" aria-label="Nunito em diferentes pesos">
-            {fontWeights.map((font) => (
-              <span className={font.className} key={font.weight}>
-                Nunito
-              </span>
-            ))}
-          </div>
-        </div>
-      </section>
+        <HistorySection />
+        <NewsSection />
+        <StoreSection />
+      </div>
     </main>
   );
 }
