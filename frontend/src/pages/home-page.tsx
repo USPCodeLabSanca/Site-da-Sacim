@@ -1,12 +1,14 @@
 import TitleCard from "../components/title-card";
 import Button from "../components/ui/button";
-import logo from "../../public/favicon.png"
+import logo from "../../public/favicon.png";
+import sacim_lgbt from "../assets/04_sacim_logo_lgbt+.png";
 
 import camisa from "../assets/camisa-exemplo-loja.png"
 import caneca from "../assets/products/caneca-tirante-tusca.png"
 import moletom from "../assets/products/moletons-canguru-usp.png"
 import kit from "../assets/products/kit-bixo-2026.png"
 import camisaImg from '../assets/camisa-exemplo-loja.png';
+import { Link } from "react-router-dom";
 
 
 type News = {
@@ -83,13 +85,13 @@ const products: Product[] = [
 
 function HistorySection() {
   return (
-    <section className="border-b-2 border-l-2 border-sacim-blue-dark/20 p-5 shadow-md flex flex-col items-center justif-start gap-10">
+    <section className="flex flex-col items-center justify-start gap-10 border-b-2 border-l-2 border-sacim-blue-dark/20 p-5 shadow-md">
 
       <div className="w-full">
         <TitleCard>Nossa história</TitleCard>
       </div>
 
-      <div className="grid items-center gap-8 md:grid-cols-[1.6fr_1fr]">
+      <div className="grid w-full items-center align-middle gap-8 md:grid-cols-[1.6fr_1fr]">
         <div>
           <div className="space-y-4 text-justify text-sm leading-relaxed text-sacim-gray-dark">
             <p>
@@ -108,19 +110,19 @@ function HistorySection() {
           </div>
 
           <div className="mt-5 flex justify-center">
-            <a href="/institucional">
+            <Link to="/institutional">
               <Button className="!px-10 !py-2.5 text-sm">
                 Veja mais
               </Button>
-            </a>
+            </Link>
           </div>
         </div>
 
-        <div className="flex items-center justify-center">
+        <div className="flex h-full w-full items-center justify-center">
           <img
-            src=""
+            src={sacim_lgbt}
             alt="Imagem da SACIM"
-            className="w-full object-contain"
+            className="h-auto max-h-64 w-full max-w-xs object-contain"
           />
         </div>
       </div>
@@ -214,7 +216,7 @@ function NewsSection() {
 
           <div className="mt-3 text-right">
             <a
-              href="/noticias"
+              href="/news"
               className="text-[10px] font-bold uppercase text-sacim-blue-dark hover:underline"
             >
               Mais notícias
@@ -225,7 +227,7 @@ function NewsSection() {
 
       {/* Botão amarelo, como na imagem */}
       <div className="mt-2 flex justify-center">
-        <a href="/noticias">
+        <a href="/news">
           <Button className="!bg-sacim-yellow !px-10 text-sm !text-sacim-blue-dark hover:!bg-yellow-400">
             Acesse todas as notícias
           </Button>
@@ -284,7 +286,7 @@ function StoreSection() {
       </div>
 
       <div className="mt-2 flex justify-center">
-        <a href="/loja">
+        <a href="/store">
           <Button className="!px-10 text-sm">
             Conheça a loja da SACIM
           </Button>
