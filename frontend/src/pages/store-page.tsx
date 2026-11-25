@@ -1,8 +1,10 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
+import { useCart } from "../context/cart-context";
 import Input from "../components/ui/input";
 import Pagination from "../components/ui/pagination";
 import ProductCard from "../components/ui/product-card";
-import { products } from "../types/products";
+import { formatPrice, products } from "../types/products";
 import carrinho from "../assets/carrinho.svg";
 
 
@@ -10,6 +12,7 @@ const productsPerPage = 16;
 
 function StorePage() {
 
+  const { totalItems } = useCart();
   const [search, setSearch] = useState(""); 
   const [filterCategory, setFilterCategory] = useState("");
 
@@ -37,7 +40,18 @@ function StorePage() {
         </p>
         <div className="mb-8 flex w-full items-center justify-between gap-3">
           <h1 className="text-4xl text-sacim-blue-dark sm:text-5xl">Loja</h1>
-          <a href="#" className="flex items-center"><img src={carrinho} alt="Carrinho" className="w-full max-w-[302px] object-contain" /></a>
+          <Link
+            to="/cart"
+            className="relative inline-block"
+            aria-label={`Carrinho, ${totalItems} ${totalItems === 1 ? "item" : "itens"}`}
+          >
+            <img src={carrinho} alt="" className="h-8 w-8 object-contain" />
+            {totalItems > 0 && (
+              <span className="absolute -right-2 -bottom-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-sacim-blue px-1 text-[11px] font-bold text-white">
+                {totalItems}
+              </span>
+            )}
+          </Link>
         </div>
         <form
           className="grid gap-5 bg-[#f1f1f4] p-4 sm:p-5 md:grid-cols-[minmax(0,3fr)_minmax(180px,1fr)] md:gap-3"
@@ -109,7 +123,7 @@ function StorePage() {
                 key={product.slug}
                 category={product.category}
                 name={product.name}
-                price={product.price}
+                price={formatPrice(product.price)}
                 image={product.images[0]}
                 soldOut={product.soldOut}
                 href={`/produto/${product.slug}`}

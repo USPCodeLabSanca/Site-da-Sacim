@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="QR Code Pix (placeholder)">
+  <rect width="200" height="200" fill="#fff"/>
+  <g fill="#191464">
+    <path d="M10 10h50v50H10z"/><path d="M140 10h50v50h-50z"/><path d="M10 140h50v50H10z"/>
+  </g>
+  <g fill="#fff">
+    <path d="M20 20h30v30H20z"/><path d="M150 20h30v30h-30z"/><path d="M20 150h30v30H20z"/>
+  </g>
+  <g fill="#191464">
+    <path d="M28 28h14v14H28z"/><path d="M158 28h14v14h-14z"/><path d="M28 158h14v14H28z"/>
+    <path d="M75 15h10v10H75zM95 15h20v10H95zM75 35h20v10H75zM105 35h10v20h-10zM75 55h10v10H75z"/>
+    <path d="M15 75h20v10H15zM45 75h10v20H45zM15 95h10v20H15zM35 105h20v10H35zM15 125h30v8H15z"/>
+    <path d="M75 75h30v10H75zM115 75h10v30h-10zM75 95h10v30H75zM95 105h10v20H95zM125 115h20v10h-20zM75 135h20v10H75z"/>
+    <path d="M135 75h20v10h-20zM165 75h25v10h-25zM145 95h10v20h-10zM165 95h10v30h-10zM180 105h10v20h-10z"/>
+    <path d="M105 140h20v10h-20zM135 140h10v30h-10zM155 150h20v10h-20zM105 160h20v10h-20zM75 160h20v30H75zM155 175h35v10h-35z"/>
+  </g>
+</svg>
