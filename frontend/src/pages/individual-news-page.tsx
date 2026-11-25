@@ -207,7 +207,7 @@ function NewsDetailPage() {
           <img
             src={noticia.imagemUrl}
             alt={noticia.titulo}
-            className="my-8 max-h-[520px] w-full rounded-md object-cover"
+            className="my-6 max-h-[240px] w-full rounded-md object-cover sm:max-h-[280px]"
           />
         )}
 
@@ -224,7 +224,7 @@ function NewsDetailPage() {
               <div key={bloco.id}>
                 {/* Subtítulo do bloco com barra lateral amarela */}
                 {bloco.subTitle && (
-                  <h2 className="mb-3 border-l-4 border-sacim-yellow pl-3 text-xl font-extrabold text-sacim-blue-dark sm:text-2xl">
+                  <h2 className="mb-8 border-l-4 border-sacim-yellow pl-3 text-xl font-extrabold text-sacim-blue-dark sm:mb-6 sm:text-2xl">
                     {bloco.subTitle}
                   </h2>
                 )}
@@ -236,16 +236,16 @@ function NewsDetailPage() {
                 )}
 
                 {bloco.tipoLayout === 'DUAS_IMAGENS' && (
-                  <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     {imagensOrdenadas.slice(0, 2).map((img) => (
                       <figure key={img.id} className="overflow-hidden">
                         <img
                           src={img.url}
                           alt={img.legenda || 'Imagem da notícia'}
-                          className="h-72 w-full rounded-md object-cover sm:h-80"
+                          className="h-40 w-full rounded-md object-cover sm:h-48"
                         />
                         {img.legenda && (
-                          <figcaption className="mt-2 text-center text-xs text-sacim-gray-dark/70">
+                          <figcaption className="mt-1.5 text-center text-xs text-sacim-gray-dark/70">
                             {img.legenda}
                           </figcaption>
                         )}
@@ -257,7 +257,7 @@ function NewsDetailPage() {
                 {(bloco.tipoLayout === 'TEXTO_IMAGEM' ||
                   bloco.tipoLayout === 'IMAGEM_TEXTO') && (
                   <div
-                    className={`flex flex-col gap-8 md:items-center ${
+                    className={`flex flex-col gap-5 md:items-center ${
                       imagemNaEsquerda ? 'md:flex-row-reverse' : 'md:flex-row'
                     }`}
                   >
@@ -266,14 +266,14 @@ function NewsDetailPage() {
                     </p>
 
                     {primeiraImagem && (
-                      <figure className="w-full shrink-0 md:w-[50%]">
+                      <figure className="w-full shrink-0 md:w-[30%]">
                         <img
                           src={primeiraImagem.url}
                           alt={primeiraImagem.legenda || 'Imagem da notícia'}
-                          className="h-72 w-full rounded-md object-cover sm:h-80"
+                          className="h-40 w-full rounded-md object-cover sm:h-44"
                         />
                         {primeiraImagem.legenda && (
-                          <figcaption className="mt-2 text-center text-xs text-sacim-gray-dark/70">
+                          <figcaption className="mt-1.5 text-center text-xs text-sacim-gray-dark/70">
                             {primeiraImagem.legenda}
                           </figcaption>
                         )}
@@ -299,7 +299,7 @@ function NewsDetailPage() {
                   to={`/noticias/${item.id}`}
                   className="group flex overflow-hidden bg-[#F5F5F5] transition hover:bg-[#ECECEC]"
                 >
-                  <div className="h-28 w-36 shrink-0 bg-neutral-300 sm:w-44">
+                  <div className="h-24 w-32 shrink-0 bg-neutral-300 sm:w-36">
                     {item.imagemUrl && (
                       <img
                         src={item.imagemUrl}
