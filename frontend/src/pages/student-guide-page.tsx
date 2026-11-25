@@ -21,7 +21,7 @@ const StudentGuidePage = () => {
       
       {/*first steps*/}
       <div className="flex flex-col items-start gap-3">
-        <h3 className="font-display text-2xl text-sacim-blue-dark underline underline-offset-4 decoration-sacim-yellow/70">
+        <h3 className="font-display text-2xl text-sacim-blue-dark">
           Primeiros passos
         </h3>
 
@@ -50,7 +50,7 @@ const StudentGuidePage = () => {
 
       {/*general informations*/}
       <div className="flex flex-col items-start gap-3">
-        <h3 className="font-display text-2xl text-sacim-blue-dark underline underline-offset-4 decoration-sacim-yellow/70">
+        <h3 className="font-display text-2xl text-sacim-blue-dark">
           Vida no campus
         </h3>
 
@@ -87,7 +87,7 @@ const StudentGuidePage = () => {
       {/*comunication chat*/}
       <div className="flex flex-col items-start gap-3">
 
-        <h3 className="font-display text-2xl text-sacim-blue-dark underline underline-offset-4 decoration-sacim-yellow/70">
+        <h3 className="font-display text-2xl text-sacim-blue-dark">
           Acompanhe de perto as notícias da SACIM
         </h3>
 
