@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import Button from "../components/ui/button";
 import sacimIcon from "/favicon.png";
+import icmcImage from "../assets/icmc-2.jpg";
 
 const links = [
   { label: "Quem somos", to: "/about" },
@@ -8,7 +9,7 @@ const links = [
   { label: "Diretoria e gestão", to: "/board" },
 ];
 
-const institutionalImage: string | null = null;
+const institutionalImage: string | null = icmcImage;
 
 function InstitutionalPage() {
   return (
@@ -27,35 +28,37 @@ function InstitutionalPage() {
         </div>
       </div>
 
-      <div className="mx-auto -mt-6 mb-6 h-56 w-full max-w-md overflow-hidden bg-neutral-300">
-        {institutionalImage && ( // se não tiver imagem renderiza o quadradão cinza
+      <div className="mx-auto -mt-6 mb-6  w-full max-w-lg overflow-hidden bg-neutral-300">
+        {institutionalImage && (
           <img
             src={institutionalImage}
-            alt="SACIM"
-            className="h-full w-full object-cover"
+            alt="Membros da gestão 2026 da SACIM reunidos"
+            className="h-full w-full object-cover object-center"
           />
         )}
       </div>
 
       <p className="w-full text-justify leading-relaxed text-black">
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi placerat dictum eros,
-        nec fringilla tellus faucibus at. Proin dapibus lacus sed elit aliquet tristique. 
-        Integer vulputate, urna quis eleifend lacinia, lacus mi laoreet justo, in malesuada
-        est nunc eu nibh. Donec sagittis blandit enim, a iaculis tellus ultricies eget. 
-        Quisque pulvinar feugiat augue eu sagittis. Aenean vitae nisi vel dui venenatis 
-        ultrices. Aenean venenatis elit sed sem ultrices, in eleifend eros egestas. 
-        Aenean pharetra urna et augue ullamcorper, at aliquet turpis elementum.
-        Mauris sed suscipit mi. Pellentesque dapibus id ex ut iaculis. Nam vel
-        arcu consequat, sollicitudin quam luctus, egestas odio. Praesent eu odio
-        egestas, tempus ex eget, convallis ante. <br /><br />Integer ultricies sagittis malesuada.
-         Donec ornare turpis eu quam pellentesque pellentesque. Praesent urna lectus, 
-         interdum vitae nibh a, accumsan sagittis dolor. Fusce volutpat lacus urna, in molestie 
-         tortor cursus commodo. Donec molestie cursus tincidunt. Nunc risus ex, auctor finibus 
-         lectus id, mattis vestibulum est. Mauris ut iaculis sem. Mauris quam purus, mollis non 
-        sapien ac, placerat semper tellus. Pellentesque ac hendrerit neque, quis sollicitudin
-        est. Sed laoreet feugiat est, sed egestas nisi. Donec suscipit egestas ipsum. Nulla 
-        suscipit eget nisi ac tincidunt. Suspendisse id quam ut tellus consectetur fringilla
-         ac vel nisi. Duis nec pulvinar mi, vel elementum nibh.
+        Fundada em 22 de maio de 2002, a SACIM (Secretaria Acadêmica da
+        Computação, Informática, Matemática e Estatística) é a entidade que
+        representa os estudantes de graduação do Instituto de Ciências
+        Matemáticas e de Computação da USP, em São Carlos. Apesar do nome, não
+        somos a secretaria que cuida de matrículas, requerimentos e documentos
+        (isso é com o Serviço de Graduação do ICMC): somos uma associação
+        estudantil sem fins lucrativos, feita por alunos e para alunos. E tem
+        mais: todo estudante regularmente matriculado em um curso de graduação
+        do ICMC já faz parte da SACIM.
+        <br />
+        <br />
+        No dia a dia, levamos as demandas dos estudantes para os espaços de
+        decisão do Instituto, trabalhamos junto dos representantes discentes nos
+        colegiados e cobramos melhores condições de ensino, salas, laboratórios
+        e biblioteca. Também organizamos a Semana de Recepção dos ingressantes,
+        game nights, torneios, a participação no Intercomp e muitas outras
+        atividades que fazem do ICMC um lugar mais acolhedor. Somos ligados ao
+        CAASO e atuamos lado a lado com outras entidades do campus, como a
+        SAECOMP, a SACEx e a Atlética, porque acreditamos que a universidade
+        fica melhor quando os estudantes se organizam juntos.
       </p>
 
       <section className="mt-10">
@@ -63,7 +66,7 @@ function InstitutionalPage() {
           Conheça mais sobre a SACIM
         </h2>
 
-        <div className="flex flex-wrap gap-5 pl-4">
+        <div className="flex flex-wrap gap-5">
           {links.map(({ label, to }) => (
             <Link key={label} to={to} className="inline-block">
               <Button
