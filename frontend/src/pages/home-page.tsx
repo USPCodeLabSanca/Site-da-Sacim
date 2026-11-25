@@ -2,6 +2,13 @@ import TitleCard from "../components/title-card";
 import Button from "../components/ui/button";
 import logo from "../../public/favicon.png"
 
+import camisa from "../assets/camisa-exemplo-loja.png"
+import caneca from "../assets/products/caneca-tirante-tusca.png"
+import moletom from "../assets/products/moletons-canguru-usp.png"
+import kit from "../assets/products/kit-bixo-2026.png"
+import camisaImg from '../assets/camisa-exemplo-loja.png';
+
+
 type News = {
   id: number;
   date: string;
@@ -43,34 +50,34 @@ const products: Product[] = [
   {
     id: 1,
     category: "Vestuário",
-    name: "Camiseta SACIM Preta",
+    name: "Camiseta Bixo 2026",
     price: "R$ 59,90",
-    image: "/images/camiseta-sacim.jpg",
-    slug: "camiseta-sacim-preta",
+    image: camisa,
+    slug: "camiseta-bixo",
   },
   {
     id: 2,
-    category: "Vestuário",
-    name: "Camiseta SACIM Branca",
-    price: "R$ 59,90",
-    image: "/images/camiseta-sacim-branca.jpg",
-    slug: "camiseta-sacim-branca",
+    category: "Acessórios",
+    name: "Caneca SACIM no Tusca 750 ml",
+    price: "R$ 39,90",
+    image: caneca,
+    slug: "caneca-tusca",
   },
   {
     id: 3,
     category: "Vestuário",
-    name: "Camiseta SACIM Azul",
-    price: "R$ 59,90",
-    image: "/images/camiseta-sacim-azul.jpg",
-    slug: "camiseta-sacim-azul",
+    name: "Moletom Canguru USP",
+    price: "R$ 169,90",
+    image: moletom,
+    slug: "moletom-sacim",
   },
   {
     id: 4,
-    category: "Vestuário",
-    name: "Moletom SACIM",
-    price: "R$ 119,90",
-    image: "/images/moletom-sacim.jpg",
-    slug: "moletom-sacim",
+    category: "Coleção",
+    name: "Kit Bixo 2026",
+    price: "R$ 139,90",
+    image: kit,
+    slug: "kit-bixo-2026",
   },
 ];
 
@@ -123,7 +130,7 @@ function HistorySection() {
 
 function NewsSection() {
   const featuredNews = {
-    image: "/images/noticia-destaque.jpg",
+    image: camisaImg,
     title: "Vendas do Kit TUSCA da SACIM começam amanhã!",
     summary:
       "As vendas do Kit TUSCA começam amanhã. Às 12h, através da nossa loja. Garanta seu produto dentro do prazo e fique atento, pois os produtos são limitados!",
