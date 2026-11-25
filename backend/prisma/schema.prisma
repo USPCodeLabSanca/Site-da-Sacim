@@ -1,201 +1,183 @@
+// Models em inglês; tabelas e colunas em português via @map.
+
 datasource db {
   provider = "postgresql"
-  url = env("DATABASE_URL")
+  url      = env("DATABASE_URL")
 }
 
 generator client {
   provider = "prisma-client-js"
 }
 
-//Tabela do admin
-model Administrador {
-    id Int @id @default(autoincrement())
-    nome String
-    email String
-    senhaHash String
+// Autenticação
 
-    produtos Produto[] //o administrador gerencia muitos produtos
-    textos InstitucionalTexto[]
+model Administrator {
+  id           Int    @id @default(autoincrement())
+  name         String @map("nome")
+  /// Sempre salvo em minúsculas; é usado no login.
+  email        String @unique
+  /// Hash bcrypt da senha.
+  passwordHash String @map("senhaHash")
+
+  @@map("Administrador")
 }
 
-//Tabela Produto 
+// Loja
 
-model Produto {
-    id Int @id @default(autoincrement())
-    nome String
-    descricao String @db.Text
-    preco Decimal
+model Product {
+  id          Int           @id @default(autoincrement())
+  name        String        @map("nome")
+  category    String        @map("categoria")
+  description String        @map("descricao") @db.Text
+  /// Preço em reais, com duas casas decimais (ex.: 59.90).
+  price       Decimal       @map("preco") @db.Decimal(10, 2)
+  imageUrl    String        @map("imagemUrl")
+  /// Vazio para itens sem tamanho.
+  sizes       ProductSize[] @default([]) @map("tamanhos")
+  colors      String[]      @default([]) @map("cores")
+  /// Link do formulário do botão "Comprar".
+  purchaseUrl String?       @map("linkCompra")
+  createdAt   DateTime      @default(now()) @map("dataCriacao")
+  updatedAt   DateTime      @updatedAt @map("ultimaAtualizacao")
 
-    //chave estrangeira
-    adminId Int?
-    admin Administrador? @relation(fields: [adminId], references: [id], onDelete: SetNull)
-
-    //Relações de composição
-    variacao VariacaoProduto[] 
-    imagens ImagemProduto[]
+  @@map("Produto")
 }
 
-model VariacaoProduto {
-    id Int @id @default(autoincrement())
-    tamanho String? @db.VarChar(2)
-    cor String? 
-    outros String? 
-    qtdEstoque Int 
-    
-    produtoId Int //chave estrangeira
-    //relação de composição
-    produto Produto @relation(fields: [produtoId], references: [id], onDelete: Cascade)
-    //onDelete: Cascade garante a relação de composição -> variações não existem sem o produto
+enum ProductSize {
+  P
+  M
+  G
+  GG
 
-    itensCompra ItemCompra[]
+  @@map("TamanhoProduto")
 }
 
-model ImagemProduto {
-    id Int @id @default(autoincrement())
-    url String
-    ordem Int
+// Notícias
 
-    produtoId Int //chave estrangeira
-    //relação de composição
-    produto Produto @relation(fields: [produtoId], references: [id], onDelete: Cascade)
-    //onDelete: Cascade garante a relação de composição -> variações não existem sem o produto
+model NewsArticle {
+  id            Int         @id @default(autoincrement())
+  title         String      @map("titulo")
+  category      String      @map("categoria")
+  summary       String?     @map("resumo") @db.Text
+  coverImageUrl String?     @map("imagemCapaUrl")
+  status        NewsStatus  @default(DRAFT)
+  /// Vazia enquanto for rascunho.
+  publishedAt   DateTime?   @map("dataPublicacao")
+  createdAt     DateTime    @default(now()) @map("dataCriacao")
+  updatedAt     DateTime    @updatedAt @map("ultimaAtualizacao")
+  blocks        NewsBlock[]
+
+  @@index([status, publishedAt])
+  @@map("Noticia")
 }
 
-//Tabela Compra 
-model Compra{
-    id Int @id @default(autoincrement())
-    dataCompra DateTime
-    valorTotal Decimal
-    statusCompra StatusCompra @default(PENDENTE)
-    statusRetirada StatusRetirada @default(AGUARDANDO_DISPONIBILIDADE)
-    nomeComprador String
-    emailComprador String 
-    telefoneComprador String
-    comprovanteUrl String 
+/// Só PUBLISHED aparece nas rotas públicas.
+enum NewsStatus {
+  DRAFT     @map("RASCUNHO")
+  PUBLISHED @map("PUBLICADA")
 
-    itens ItemCompra[]
+  @@map("StatusNoticia")
 }
 
-enum StatusCompra {
-    PENDENTE 
-    CONFIRMADA
-    CANCELADA
+model NewsBlock {
+  id         Int              @id @default(autoincrement())
+  sortOrder  Int              @map("ordem")
+  layoutType NewsBlockLayout  @map("tipoLayout")
+  heading    String?          @map("subtitulo")
+  body       String?          @map("texto") @db.Text
+  articleId  Int              @map("noticiaId")
+  article    NewsArticle      @relation(fields: [articleId], references: [id], onDelete: Cascade)
+  images     NewsBlockImage[]
+
+  @@index([articleId, sortOrder])
+  @@map("BlocoNoticia")
 }
 
-enum StatusRetirada {
-    AGUARDANDO_DISPONIBILIDADE
-    DISPONIVEL
-    RETIRADO
+enum NewsBlockLayout {
+  TWO_IMAGES @map("DUAS_IMAGENS")
+  TEXT       @map("TEXTO")
+  TEXT_IMAGE @map("TEXTO_IMAGEM")
+  IMAGE_TEXT @map("IMAGEM_TEXTO")
+
+  @@map("TipoBloco")
 }
 
-model ItemCompra {
-    id Int @id @default(autoincrement())
-    quantidade Int
-    precoUnitario Decimal
-    
-    compraId Int 
-    compra Compra @relation(fields: [compraId], references: [id], onDelete: Cascade)
+model NewsBlockImage {
+  id        Int       @id @default(autoincrement())
+  url       String
+  caption   String?   @map("legenda") @db.VarChar(300)
+  sortOrder Int       @map("ordem")
+  blockId   Int       @map("blocoId")
+  block     NewsBlock @relation(fields: [blockId], references: [id], onDelete: Cascade)
 
-    variacaoProdId Int 
-    variacaoProd VariacaoProduto @relation(fields: [variacaoProdId], references: [id], onDelete: Restrict)
+  @@map("ImagemBloco")
 }
 
-//Tabela Textos Institucionais 
-model InstitucionalTexto {
-    id Int @id @default(autoincrement())
-    titulo String 
-    subtitulo String?
-    conteudo String? @db.Text
-    imagemUrl String?
+// Institucional: gestões, membros e cargos
 
-    adminId Int?
-    admin Administrador? @relation(fields: [adminId], references: [id], onDelete: SetNull)
+model Management {
+  id          Int                    @id @default(autoincrement())
+  /// Ano da gestão. Cada ano tem no máximo uma gestão.
+  year        Int                    @unique @map("ano")
+  description String?                @map("descricao") @db.Text
+  /// Só uma gestão atual por vez.
+  isCurrent   Boolean                @default(false) @map("atual")
+  members     ManagementMembership[]
+
+  @@map("Gestao")
 }
 
-//Tabela Item História
-model ItemHistoria {
-    id Int @id @default(autoincrement())
-    ano String @db.VarChar(5)
-    conteudo String @db.Text
-    imagemUrl String
-    ordemExibicao Int
+model Member {
+  id          Int                    @id @default(autoincrement())
+  name        String                 @map("nome")
+  cohort      String                 @map("turma")
+  joinedYear  Int?                   @map("anoIngresso")
+  photoUrl    String?                @map("fotoUrl")
+  managements ManagementMembership[]
+
+  @@map("Membro")
 }
 
-//Tabela Gestão
-model Gestao { 
-    id Int @id @default(autoincrement())
-    ano Int
-    descricao String? @db.Text
-    atual Boolean
+/// Liga um membro a uma gestão com um cargo.
+model ManagementMembership {
+  managementId Int            @map("gestaoId")
+  memberId     Int            @map("membroId")
+  role         ManagementRole @default(MEMBER) @map("cargo")
+  management   Management     @relation(fields: [managementId], references: [id], onDelete: Cascade)
+  member       Member         @relation(fields: [memberId], references: [id], onDelete: Cascade)
 
-    membros Participacao[]
+  @@id([managementId, memberId])
+  @@map("Participacao")
 }
 
-model Membro {
-    id Int @id @default(autoincrement())
-    nome String
-    turma String
+/// A ordem de declaração é a ordem de exibição dos cargos.
+enum ManagementRole {
+  PRESIDENT      @map("PRESIDENTE")
+  VICE_PRESIDENT @map("VICE_PRESIDENTE")
+  AUXILIARY      @map("AUXILIAR")
+  MEMBER         @map("MEMBRO")
 
-    gestoes Participacao[]
+  @@map("Cargo")
 }
 
-model Participacao {
-    gestaoId Int 
-    membroId Int
-    cargo String @default("Membro")
+// Contatos / redes sociais
 
-    gestao Gestao @relation(fields: [gestaoId], references: [id])
-    membro Membro @relation(fields: [membroId], references: [id])
+model ContactChannel {
+  id        Int                @id @default(autoincrement())
+  type      ContactChannelType @map("tipo")
+  /// @perfil (INSTAGRAM) ou endereço (EMAIL).
+  value     String             @map("valor")
+  /// Inativos não aparecem no site.
+  isActive  Boolean            @default(true) @map("ativo")
+  createdAt DateTime           @default(now()) @map("dataCriacao")
+  updatedAt DateTime           @updatedAt @map("ultimaAtualizacao")
 
-    @@id([gestaoId, membroId])
+  @@map("CanalContato")
 }
 
-//Tabela Notícias
+enum ContactChannelType {
+  INSTAGRAM
+  EMAIL
 
-model Noticia {
-    id Int @id @default(autoincrement())
-    titulo String 
-    resumo String? @db.Text
-    dataCriacao DateTime
-    dataPublicacao DateTime
-    ultimaAtualizacao DateTime
-    status StatusNoticia @default(RASCUNHO)
-    imagemCapaUrl String?
-
-    bloco BlocoNoticia[] 
-}
-
-model BlocoNoticia {
-    id Int @id @default(autoincrement())
-    ordem Int 
-    tipoLayout TipoBloco
-    texto String? @db.Text
-
-    imagens ImagemBloco[]
-
-    noticiaId Int 
-    noticia Noticia @relation(fields: [noticiaId], references: [id], onDelete: Cascade)
-}
-
-model ImagemBloco {
-    id Int @id @default(autoincrement())
-    url String
-    legenda String? @db.VarChar(300)
-    ordem Int 
-
-    blocoId Int 
-    bloco BlocoNoticia @relation(fields: [blocoId], references: [id], onDelete: Cascade)
-}
-
-enum StatusNoticia {
-    RASCUNHO 
-    PUBLICADA
-    EXCLUÍDA
-}
-
-enum TipoBloco {
-    DUAS_IMAGENS
-    TEXTO
-    TEXTO_IMAGEM
-    IMAGEM_TEXTO
+  @@map("TipoContato")
 }
