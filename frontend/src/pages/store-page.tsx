@@ -23,7 +23,9 @@ function StorePage() {
     const matchesCategory = filterCategory === "" || product.category.toLowerCase() === filterCategory.toLowerCase();
 
     return matchesSearch && matchesCategory;
-  });
+  })
+    // esgotados vão para o fim da listagem (sort é estável: mantém a ordem original dentro de cada grupo)
+    .sort((a, b) => Number(!!a.soldOut) - Number(!!b.soldOut));
 
   const [currentPage, setCurrentPage] = useState(1);
   const totalPages = Math.ceil(filteredProducts.length / productsPerPage);
