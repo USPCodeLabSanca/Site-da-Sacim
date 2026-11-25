@@ -22,7 +22,7 @@ export default function ImageCarousel({ images, alt }: ImageCarouselProps) {
               key={src}
               src={src}
               alt={`${alt} - imagem ${i + 1}`}
-              className="size-full shrink-0 object-cover object-center"
+              className="size-full shrink-0 object-contain object-center"
               loading={i === 0 ? "eager" : "lazy"}
             />
           ))}
@@ -73,11 +73,11 @@ export default function ImageCarousel({ images, alt }: ImageCarouselProps) {
               type="button"
               onClick={() => setIndex(i)}
               aria-label={`Ver imagem ${i + 1}`}
-              className={`aspect-square w-16 overflow-hidden border-2 ${
+              className={`aspect-square w-16 overflow-hidden border-2 bg-sacim-gray/30 ${
                 i === index ? "border-sacim-blue" : "border-transparent"
               }`}
             >
-              <img src={src} alt="" className="size-full object-cover" />
+              <img src={src} alt="" className="size-full object-contain" />
             </button>
           ))}
         </div>
