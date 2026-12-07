@@ -1,4 +1,4 @@
-import logo from "../../public/favicon.png";
+import logo from "../../public/favicon_white.png";
 
 interface Props {
     children: string;

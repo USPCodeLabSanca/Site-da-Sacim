@@ -1,7 +1,7 @@
 import TitleCard from "../components/title-card";
 import Button from "../components/ui/button";
 import logo from "../../public/favicon.png";
-import sacim_lgbt from "../assets/04_sacim_logo_lgbt+.png";
+import sacim_inicial from "../assets/sacim_inicial.jpeg"
 
 import camisa from "../assets/camisa-exemplo-loja.png"
 import caneca from "../assets/products/caneca-tirante-tusca.png"
@@ -85,46 +85,41 @@ const products: Product[] = [
 
 function HistorySection() {
   return (
-    <section className="flex flex-col items-center justify-start gap-10 border-b-2 border-l-2 border-sacim-blue-dark/20 p-5 shadow-md">
+    <section className="flex flex-row items-center align-middle justify-evenly gap-6  p-5">
 
-      <div className="w-full">
-        <TitleCard>Nossa história</TitleCard>
-      </div>
+      <div className="flex flex-col items-center justify-start gap-6 ">
+        <div className="w-full">
+          <TitleCard>Nossa história</TitleCard>
+        </div>
 
-      <div className="grid w-full items-center align-middle gap-8 md:grid-cols-[1.6fr_1fr]">
         <div>
-          <div className="space-y-4 text-justify text-sm leading-relaxed text-sacim-gray-dark">
+          <div className="space-y-2 text-justify text-sm font-display font-light leading-relaxed text-sacim-gray-dark">
             <p>
-              A Secretaria Acadêmica do Instituto de Ciências Matemáticas e de
-              Computação tem como objetivo representar os estudantes, promover
-              a integração acadêmica e contribuir para a construção de um
-              ambiente universitário mais participativo.
+              A SACIM foi fundada em 22/05/2002 sob o nome de Secretaria Acadêmica da Computação, Informática e Matemática. Desde então, nossa missão é representar os estudantes do ICMC em reivindicações, manifestações políticas e eventos desportivos.
             </p>
 
             <p>
-              Ao longo de sua trajetória, a SACIM organiza atividades, eventos
-              e iniciativas que aproximam os estudantes e fortalecem a
-              comunidade acadêmica. Nosso compromisso é representar, acolher e
-              construir experiências dentro da universidade.
+              Ao longo de nossa trajetória, promovemos iniciativas que buscam defender os direitos dos estudantes, auxiliá-los em sua passagem pela universidade e aproximar a comunidade acadêmica. Somos, com muito orgulho, a maior S.A. da USP São Carlos, representando ao todo mais de 1500 alunos e alunas!
             </p>
           </div>
 
           <div className="mt-5 flex justify-center">
             <Link to="/institutional">
-              <Button className="!px-10 !py-2.5 text-sm">
+              <Button className="!px-10 !py-2.5 text-sm" variant="primary">
                 Veja mais
               </Button>
             </Link>
           </div>
         </div>
 
-        <div className="flex h-full w-full items-center justify-center">
-          <img
-            src={sacim_lgbt}
-            alt="Imagem da SACIM"
-            className="h-auto max-h-64 w-full max-w-xs object-contain"
-          />
-        </div>
+      </div>
+
+      <div className="flex h-full w-full items-center justify-center">
+        <img
+          src={sacim_inicial}
+          alt="Imagem da SACIM"
+          className="h-auto max-h-72 w-full max-w-xs object-contain"
+        />
       </div>
     </section>
   );
@@ -228,7 +223,7 @@ function NewsSection() {
       {/* Botão amarelo, como na imagem */}
       <div className="mt-2 flex justify-center">
         <a href="/news">
-          <Button className="!bg-sacim-yellow !px-10 text-sm !text-sacim-blue-dark hover:!bg-yellow-400">
+          <Button variant="primary" className="!px-10 text-sm">
             Acesse todas as notícias
           </Button>
         </a>
@@ -287,7 +282,7 @@ function StoreSection() {
 
       <div className="mt-2 flex justify-center">
         <a href="/store">
-          <Button className="!px-10 text-sm">
+          <Button className="!px-10 text-sm" variant="primary">
             Conheça a loja da SACIM
           </Button>
         </a>
@@ -307,7 +302,7 @@ function HomePage() {
             <br className="hidden sm:block" /> Matemáticas e de Computação
           </h1>
 
-          <div className="mx-auto mt-4 h-1 w-48 bg-sacim-yellow" />
+          <div className="mx-auto mt-4 h-1 w-48 bg-sacim-yellow mb-24" />
         </header>
 
         <HistorySection />

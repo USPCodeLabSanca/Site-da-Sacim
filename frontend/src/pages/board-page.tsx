@@ -1,21 +1,32 @@
 import MemberCard from "../components/member-card";
 
+import vidigal from "../assets/members/vidigal_sacim.jpeg";
+import darroca from "../assets/members/darroca_sacim.jpeg";
+
+import ruri from "../assets/members/ruri_sacim.jpeg";
+import gabriel from "../assets/members/gabriel_rodrigues_sacim.jpeg";
+import calango from "../assets/members/calango_sacim.jpeg";
+import arthur from "../assets/members/arthur_sacim.jpeg";
+import carraro from "../assets/members/carraro_sacim.jpeg"; 
+import amalia from "../assets/members/amalia_sacim.jpeg"; 
+import beatriz from "../assets/members/beatriz_sacim.jpeg";
+
 const leadership = [
-  { name: "Vidigal", course: "BCC 025", role: "Presidente" },
-  { name: "Darroca", course: "BCC 024", role: "Vice-presidente" },
+  { name: "Vidigal", course: "BCC 025", role: "Presidente", picture: vidigal },
+  { name: "Darroca", course: "BCC 024", role: "Vice-presidente", picture: darroca },
 ];
 
 const members = [
-  { name: "Ruri", course: "BCDados", role: "Membro" },
-  { name: "Gabriel Rodrigues", course: "BMCC 024", role: "Membro" },
-  { name: "Calango", course: "BCC 025", role: "Membro" },
-  { name: "Arthur", course: "BCC 025", role: "Membro" },
-  { name: "Carraro", course: "BCC 025", role: "Membro" },
+  { name: "Ruri", course: "BCDados", role: "Membro", picture: ruri },
+  { name: "Gabriel Rodrigues", course: "BMCC 024", role: "Membro", picture: gabriel },
+  { name: "Calango", course: "BCC 025", role: "Membro", picture: calango },
+  { name: "Arthur", course: "BCC 025", role: "Membro", picture: arthur },
+  { name: "Carraro", course: "BCC 025", role: "Membro", picture: carraro },
 ];
 
 const assistants = [
-  { name: "Amália Melo", course: "BSI", role: "Auxiliar" },
-  { name: "Beatriz", course: "BMCC 023", role: "Auxiliar" },
+  { name: "Amália Melo", course: "BSI", role: "Auxiliar", picture: amalia },
+  { name: "Beatriz", course: "BMCC 023", role: "Auxiliar", picture: beatriz },
 ];
 
 function BoardPage() {
@@ -32,7 +43,8 @@ function BoardPage() {
           <p className="max-w-5xl text-sm leading-7 text-sacim-gray-dark">
             A SACIM é construída por estudantes que trabalham para representar e
             apoiar a comunidade dos cursos de Computação, Informática, Matemática
-            e Estatística. Conheça as pessoas que fazem parte da gestão atual.
+            e Estatística. As gestões da SACIM são anuais e começam por volta da segunda quinzena de novembro. 
+            Confira abaixo a composição da diretoria da SACIM de 2026:
           </p>
         </section>
 
