@@ -1,4 +1,4 @@
-import bannerBackground from "../assets/sacim-2026.jpeg";
+import bannerBackground from "../assets/sacim_banner.jpeg";
 
 function Banner() {
   return (
