@@ -40,3 +40,7 @@ $ npm install
 #inicie o servidor
 $ npm run dev
 ```
+
+## Licença
+
+Este projeto está sob a licença MIT — veja o arquivo [LICENSE](./LICENSE) para mais detalhes.
